@@ -23,7 +23,7 @@ export function PasswordScreen({
   const [showHint, setShowHint] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
 
-  const inputRef = useRef(null)
+  const sakugaInputRef = useRef(null)
   const bubbleTimeoutRef = useRef(null)
   const unlockVideoRef = useRef(null)
 
@@ -34,10 +34,52 @@ export function PasswordScreen({
     if (initialIsUnlocked !== undefined) setIsUnlocked(initialIsUnlocked)
   }, [initialValue, initialShowPassword, initialIsUnlocked])
 
-  // Focus input automatically on mount
+  // Sync state to sakuga input element
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
+    if (sakugaInputRef.current && sakugaInputRef.current.value !== password) {
+      sakugaInputRef.current.value = password
+    }
+  }, [password])
+
+  // Focus input automatically on mount and attach events
+  useEffect(() => {
+    const el = sakugaInputRef.current
+    if (!el) return
+
+    // Auto-focus on mount
+    setTimeout(() => {
+      el.focus?.()
+    }, 150)
+
+    const onInput = (e) => {
+      const val = el.value ?? e.target?.value ?? ''
+      setPassword(val)
+      if (soundEnabled) playTypePop()
+      if (errorText) setErrorText('')
+    }
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        handleSubmit()
+      }
+    }
+
+    const onFocusIn = () => setIsFocused(true)
+    const onFocusOut = () => setIsFocused(false)
+
+    el.addEventListener('input', onInput)
+    el.addEventListener('keydown', onKeyDown)
+    el.addEventListener('focusin', onFocusIn)
+    el.addEventListener('focusout', onFocusOut)
+
+    return () => {
+      el.removeEventListener('input', onInput)
+      el.removeEventListener('keydown', onKeyDown)
+      el.removeEventListener('focusin', onFocusIn)
+      el.removeEventListener('focusout', onFocusOut)
+    }
+  }, [soundEnabled, errorText, password])
 
   useEffect(() => {
     if (!isUnlocked || !unlockVideoRef.current) return
@@ -129,7 +171,7 @@ export function PasswordScreen({
       setShake(false)
     }, 650)
 
-    inputRef.current?.focus()
+    sakugaInputRef.current?.focus()
   }
 
   // Cute interactive cat mascot clicks
@@ -157,7 +199,10 @@ export function PasswordScreen({
   const handleUseDefaultPassword = () => {
     if (soundEnabled) playTypePop()
     setPassword(SITE_CONFIG.defaultDisplayPassword)
-    inputRef.current?.focus()
+    if (sakugaInputRef.current) {
+      sakugaInputRef.current.value = SITE_CONFIG.defaultDisplayPassword
+    }
+    sakugaInputRef.current?.focus()
   }
 
   // Handle typing change
@@ -199,65 +244,38 @@ export function PasswordScreen({
             )}
           </div>
 
-          {/* Functional HTML Input Slot */}
-          <form
-            onSubmit={handleSubmit}
-            className={`input-slot-container ${isFocused ? 'slot-focused' : ''}`}
-            onClick={() => inputRef.current?.focus()}
+          {/* Sakuga Anime VFX Input Field */}
+          <div
+            className={`sakuga-input-container ${isFocused ? 'slot-focused' : ''}`}
+            onClick={() => sakugaInputRef.current?.focus?.()}
           >
-            {/* Visual Dot/Text Display Layer */}
-            <div className="dots-display-layer">
-              {password.length === 0 ? (
-                // 8 soft placeholder dots matching the reference layout
-                <div className="placeholder-dots-row">
-                  {Array.from({ length: 8 }).map((_, idx) => (
-                    <span key={idx} className="kawaii-dot-placeholder" />
-                  ))}
-                  {isFocused && <span className="kawaii-blinking-cursor" />}
-                </div>
-              ) : showPassword ? (
-                // Revealed plain-text mode
-                <div className="revealed-text-row">
-                  <span className="revealed-password-text">{password}</span>
-                  {isFocused && <span className="kawaii-blinking-cursor" />}
-                </div>
-              ) : (
-                // Dark brown kawaii dots matching the reference
-                <div className="password-dots-row">
-                  {Array.from(password).map((_, idx) => (
-                    <span key={idx} className="kawaii-dot" />
-                  ))}
-                  {isFocused && <span className="kawaii-blinking-cursor" />}
-                </div>
-              )}
-            </div>
-
-            {/* Hidden native HTML input for full typing/accessibility */}
-            <input
-              ref={inputRef}
+            <sakuga-input
+              ref={sakugaInputRef}
               type={showPassword ? 'text' : 'password'}
+              placeholder="Type something"
+              label="Enter Birthday Password"
+              class="sakuga-password-field"
               value={password}
-              onChange={handleInputChange}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              className="native-html-input"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck="false"
-              maxLength={12}
-              aria-label="Enter Birthday Password"
-            />
+            ></sakuga-input>
 
             {/* Functional Kawaii Eye Icon Toggle Button */}
             <PasswordEyeIcon
               isOpen={showPassword}
               onClick={(e) => {
                 e.stopPropagation()
-                setShowPassword(!showPassword)
+                const nextState = !showPassword
+                setShowPassword(nextState)
+                if (sakugaInputRef.current) {
+                  sakugaInputRef.current.setAttribute('type', nextState ? 'text' : 'password')
+                  if (sakugaInputRef.current.inp) {
+                    sakugaInputRef.current.inp.type = nextState ? 'text' : 'password'
+                  }
+                  sakugaInputRef.current.focus?.()
+                }
               }}
+              className="sakuga-eye-toggle"
             />
-          </form>
+          </div>
 
           {/* Controls & Action Buttons Positioned Directly Below Card & Above Clouds */}
           <div className="controls-footer-embedded">
@@ -315,20 +333,6 @@ export function PasswordScreen({
             loop
             playsInline
             aria-label="Birthday celebration video"
-            onTimeUpdate={(event) => {
-              const video = event.currentTarget
-              const progress = video.parentElement?.querySelector('sakuga-progress')
-              if (progress && Number.isFinite(video.duration) && video.duration > 0) {
-                progress.set(video.currentTime / video.duration)
-              }
-            }}
-            onEnded={(event) => {
-              event.currentTarget.parentElement?.querySelector('sakuga-progress')?.set(1)
-            }}
-          />
-          <sakuga-progress
-            className="unlock-video-progress"
-            label="Video progress"
           />
         </div>
       )}
