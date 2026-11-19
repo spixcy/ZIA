@@ -269,14 +269,6 @@ export function PasswordScreen({
                 <span>Unlock Secret ♡</span>
               </button>
 
-            <sakuga-tooltip
-              text="Your birthday"
-              label="Show password hint"
-              className="password-hint-tooltip"
-            >
-              <span>?</span>
-            </sakuga-tooltip>
-
               <button
                 type="button"
                 onClick={() => setSoundEnabled(!soundEnabled)}
@@ -285,6 +277,13 @@ export function PasswordScreen({
               >
                 <span>{soundEnabled ? 'Sound: On' : 'Sound: Muted'}</span>
               </button>
+              <sakuga-tooltip
+                text="Your birthday"
+                label="Show password hint"
+                className="password-hint-tooltip"
+              >
+                <span>?</span>
+              </sakuga-tooltip>
             </div>
 
           </div>

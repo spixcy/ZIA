@@ -397,10 +397,31 @@ html, body {
 }
 
 .unlock-btn {
+  min-width: clamp(150px, 13vw, 190px);
+  min-height: 48px;
+  padding: 10px 22px;
+  font-size: clamp(14px, 1.15vw, 16px);
+  letter-spacing: 0.01em;
   background-color: var(--color-coral-pink);
   color: #ffffff;
   border-color: var(--color-brown-outline);
   box-shadow: 0 3px 0 var(--color-brown-outline), 0 6px 14px rgba(255, 133, 157, 0.3);
+}
+
+.password-hint-tooltip {
+  margin: 0 !important;
+  --sk-card: #fff9f0;
+  --sk-ink: #5c3d2e;
+  --sk-soft: #f7a1b4;
+  --sk-bw: 2.5px;
+  --sk-sh: 0 3px 0 #5c3d2e;
+}
+
+.password-hint-tooltip::part(button) {
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 22px;
 }
 
 .unlock-btn:hover {
