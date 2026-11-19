@@ -270,40 +270,14 @@ export function PasswordScreen({
                 <span>Unlock Secret ♡</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setShowHint(!showHint)}
-                className="kawaii-btn hint-btn"
-                title="Show password hint"
+              <sakuga-tooltip
+                text="Your birthday"
+                label="Show password hint"
+                className="password-hint-tooltip"
               >
-                <span>Need Hint? 💡</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleUseDefaultPassword}
-                className="kawaii-btn test-btn"
-                title="Fill in the password"
-              >
-                <span>Quick Test ({SITE_CONFIG.defaultDisplayPassword}) 👆</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSoundEnabled(!soundEnabled)}
-                className="kawaii-btn sound-btn"
-                title={soundEnabled ? "Mute cute sounds" : "Unmute cute sounds"}
-              >
-                <span>{soundEnabled ? 'Sound: On 🔔' : 'Sound: Off 🔇'}</span>
-              </button>
+                <span>?</span>
+              </sakuga-tooltip>
             </div>
-
-            {showHint && (
-              <div className="hint-card" role="status">
-                <p>🎂 Think about a special date...</p>
-                <p className="hint-sub">Format: <code>DDMMYYYY</code></p>
-              </div>
-            )}
 
           </div>
         </div>
