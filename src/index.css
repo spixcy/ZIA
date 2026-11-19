@@ -1,0 +1,567 @@
+/* =========================================================
+   Kawaii Birthday Aesthetic - Zia's Special Day ♡
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+  --color-bg-pink: #fedcdc;
+  --color-cloud-pink: #fdccce;
+  --color-cream-panel: #fffbf5;
+  --color-cream-inner: #feecd8;
+  --color-brown-outline: #5c3d2e;
+  --color-brown-dark: #442a1d;
+  --color-coral-pink: #ff859d;
+  --color-coral-dark: #f06a85;
+  --color-soft-white: #ffffff;
+
+  --font-display: 'Fredoka', 'Nunito', cursive, sans-serif;
+  --font-body: 'Nunito', 'Fredoka', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-pink);
+  font-family: var(--font-body);
+  color: var(--color-brown-outline);
+  overflow-x: hidden;
+  min-height: 100vh;
+  user-select: none;
+}
+
+.page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  /* Top is pastel pink, bottom matches cloud pink */
+  background: linear-gradient(to bottom, #fedcdc 0%, #fedcdc 65%, #fdccce 100%);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Floating Ambient Hearts & Stars
+   ========================================================= */
+.floating-elements-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ambient-floater {
+  position: absolute;
+  bottom: -20px;
+  color: #f7a1b4;
+  animation-name: floatUp;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 2px 4px rgba(255, 133, 157, 0.25));
+}
+
+.ambient-floater.sparkle {
+  color: #ffc482;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.75; }
+  100% { transform: translateY(-105vh) rotate(360deg) scale(1.15); opacity: 0; }
+}
+
+/* =========================================================
+   Main Screen Canvas Stage
+   ========================================================= */
+.screen-canvas {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.canvas-shake {
+  animation: cuteShake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cuteShake {
+  10%, 90% { transform: translate3d(-3px, 0, 0) rotate(-0.5deg); }
+  20%, 80% { transform: translate3d(5px, 0, 0) rotate(0.8deg); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-0.8deg); }
+  40%, 60% { transform: translate3d(6px, 0, 0) rotate(0.6deg); }
+}
+
+/* Full-scale Artwork Stage with 1672x1200 proportions */
+.artwork-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 1200;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.artwork-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Interactive Cat Mascot
+   ========================================================= */
+.cat-interactive-overlay {
+  position: absolute;
+  left: 35.89%;
+  top: 7.08%;
+  width: 28.71%;
+  height: 16.67%;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50% 50% 0 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-interactive-overlay:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.cat-bounce-anim {
+  animation: catBounce 0.5s ease;
+}
+
+@keyframes catBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08) translateY(-8px); }
+}
+
+.cat-speech-bubble {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 3px solid var(--color-brown-outline);
+  color: var(--color-brown-dark);
+  font-family: var(--font-display);
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 18px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(92, 61, 46, 0.15);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.speech-arrow {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 9px solid var(--color-brown-outline);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.85); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* =========================================================
+   Functional HTML Input Slot (Centered on the Pill)
+   ========================================================= */
+.input-slot-container {
+  position: absolute;
+  left: 27.09%;
+  top: 35.25%;
+  width: 45.69%;
+  height: 7.08%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.92%;
+  cursor: text;
+  z-index: 15;
+  border-radius: 9999px;
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.slot-focused {
+  box-shadow: inset 0 0 0 2px rgba(255, 133, 157, 0.7), 0 0 14px rgba(255, 133, 157, 0.35);
+}
+
+/* Visual Dot/Text Display Layer */
+.dots-display-layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Placeholder row of 8 dots */
+.placeholder-dots-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.35vw, 22px);
+  opacity: 0.22;
+}
+
+.kawaii-dot-placeholder {
+  width: clamp(10px, 1.2vw, 20px);
+  height: clamp(10px, 1.2vw, 20px);
+  border-radius: 50%;
+  background-color: var(--color-brown-outline);
+}
+
+/* Active typed password dots row */
+.password-dots-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.35vw, 22px);
+}
+
+.kawaii-dot {
+  width: clamp(10px, 1.2vw, 20px);
+  height: clamp(10px, 1.2vw, 20px);
+  border-radius: 50%;
+  background-color: var(--color-brown-outline);
+  animation: dotPop 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dotPop {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Revealed text mode */
+.revealed-text-row {
+  display: flex;
+  align-items: center;
+}
+
+.revealed-password-text {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.6vw, 24px);
+  font-weight: 700;
+  color: var(--color-brown-outline);
+  letter-spacing: clamp(4px, 0.5vw, 8px);
+}
+
+.kawaii-blinking-cursor {
+  display: inline-block;
+  width: 3px;
+  height: clamp(14px, 1.4vw, 22px);
+  background-color: var(--color-brown-outline);
+  margin-left: 8px;
+  border-radius: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Native invisible HTML input on top */
+.native-html-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+  z-index: 1;
+}
+
+/* Kawaii Eye Toggle Button */
+.eye-toggle-btn {
+  position: relative;
+  z-index: 3;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  outline: none;
+}
+
+.eye-toggle-btn:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 2px 4px rgba(92, 61, 46, 0.2));
+}
+
+.eye-toggle-btn:active {
+  transform: scale(0.92);
+}
+
+.eye-svg {
+  width: clamp(32px, 3.8vw, 65px);
+  height: clamp(20px, 2.4vw, 42px);
+  display: block;
+}
+
+/* =========================================================
+   Controls & Buttons Embedded Beneath Card
+   ========================================================= */
+.controls-footer-embedded {
+  position: absolute;
+  left: 50%;
+  top: 64.2%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 20;
+}
+
+.kawaii-alert-banner {
+  background: #fff4f6;
+  border: 2px dashed var(--color-coral-pink);
+  color: #c94663;
+  padding: 7px 16px;
+  border-radius: 24px;
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(201, 70, 99, 0.12);
+  animation: slideDown 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.alert-heart {
+  font-size: 15px;
+  color: var(--color-coral-pink);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.action-buttons-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.kawaii-btn {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 22px;
+  cursor: pointer;
+  border: 2.5px solid var(--color-brown-outline);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  white-space: nowrap;
+}
+
+.unlock-btn {
+  background-color: var(--color-coral-pink);
+  color: #ffffff;
+  border-color: var(--color-brown-outline);
+  box-shadow: 0 3px 0 var(--color-brown-outline), 0 6px 14px rgba(255, 133, 157, 0.3);
+}
+
+.unlock-btn:hover {
+  background-color: var(--color-coral-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--color-brown-outline), 0 8px 18px rgba(255, 133, 157, 0.4);
+}
+
+.unlock-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-brown-outline);
+}
+
+.hint-btn {
+  background-color: #fff9f0;
+  color: var(--color-brown-outline);
+  box-shadow: 0 3px 0 var(--color-brown-outline);
+}
+
+.hint-btn:hover {
+  background-color: #fff2de;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--color-brown-outline);
+}
+
+.hint-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--color-brown-outline);
+}
+
+.test-btn {
+  background-color: #f0f7ff;
+  color: #3d5a80;
+  border-color: #3d5a80;
+  box-shadow: 0 3px 0 #3d5a80;
+}
+
+.test-btn:hover {
+  background-color: #e2f0fe;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #3d5a80;
+}
+
+.sound-btn {
+  background-color: #f8fbf5;
+  color: #436d4e;
+  border-color: #436d4e;
+  box-shadow: 0 3px 0 #436d4e;
+}
+
+.sound-btn:hover {
+  background-color: #eef6ea;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #436d4e;
+}
+
+.hint-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2.5px solid var(--color-brown-outline);
+  border-radius: 18px;
+  padding: 10px 18px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(92, 61, 46, 0.1);
+  animation: fadeIn 0.3s ease;
+}
+
+.hint-card p {
+  font-size: 13px;
+  color: var(--color-brown-outline);
+  margin-bottom: 2px;
+}
+
+.hint-sub {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.hint-card code {
+  background: #ffe3ea;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #c94663;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Celebration Unlock Modal
+   ========================================================= */
+.unlock-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(92, 61, 46, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.celebration-card {
+  background-color: #fffefb;
+  border: 4px solid var(--color-brown-outline);
+  border-radius: 28px;
+  padding: 2.2rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(92, 61, 46, 0.25), 0 8px 0 var(--color-brown-outline);
+}
+
+.celebration-badge {
+  font-size: 40px;
+  margin-bottom: 0.8rem;
+}
+
+.celebration-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--color-coral-pink);
+  margin-bottom: 0.8rem;
+}
+
+.celebration-message {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.celebration-note {
+  font-size: 14px;
+  color: #7d5b4d;
+  background: #fff4ea;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px dashed #f2b5a2;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.celebration-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.reset-btn {
+  background-color: var(--color-coral-pink);
+  color: #fff;
+  border-color: var(--color-brown-outline);
+  box-shadow: 0 4px 0 var(--color-brown-outline);
+}
+
+.reset-btn:hover {
+  background-color: var(--color-coral-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-brown-outline);
+}
