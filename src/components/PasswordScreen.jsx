@@ -302,8 +302,9 @@ export function PasswordScreen({
             className="unlock-celebration-video"
             src="/videos/unlock-celebration.mp4"
             autoPlay
+            muted
+            loop
             playsInline
-            controls
             aria-label="Birthday celebration video"
           />
         </div>
