@@ -8,7 +8,7 @@ import { playTypePop, playCatMew, playSuccessChime, playErrorBoop } from '../uti
 
 export function PasswordScreen({
   initialValue = '',
-  initialShowPassword = false,
+  initialShowPassword = true,
   initialIsUnlocked = false,
   onUnlockSuccess
 }) {
