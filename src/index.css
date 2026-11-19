@@ -669,13 +669,19 @@ html, body {
 .unlock-celebration-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(92, 61, 46, 0.65);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 1rem;
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  overflow: hidden;
+  background: #160b14;
+}
+
+.unlock-celebration-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #160b14;
 }
 
 .celebration-card {

@@ -25,6 +25,7 @@ export function PasswordScreen({
 
   const inputRef = useRef(null)
   const bubbleTimeoutRef = useRef(null)
+  const unlockVideoRef = useRef(null)
 
   // Sync props when query params change
   useEffect(() => {
@@ -37,6 +38,13 @@ export function PasswordScreen({
   useEffect(() => {
     inputRef.current?.focus()
   }, [])
+
+  useEffect(() => {
+    if (!isUnlocked || !unlockVideoRef.current) return
+    unlockVideoRef.current.play().catch((error) => {
+      console.warn('Unlock video playback was blocked:', error)
+    })
+  }, [isUnlocked])
 
   // Handle password submission
   const handleSubmit = (e) => {
@@ -286,31 +294,18 @@ export function PasswordScreen({
       {/* Fluffy Bottom Clouds Framing */}
       <BottomClouds />
 
-      {/* Celebration Unlock Modal */}
+      {/* Full-screen celebration video after a correct password */}
       {isUnlocked && (
         <div className="unlock-celebration-overlay">
-          <div className="celebration-card">
-            <div className="celebration-badge">🎂 ✨ 💖</div>
-            <h2 className="celebration-title">Password Accepted! ♡</h2>
-            <p className="celebration-message">
-              {SITE_CONFIG.successMessage}
-            </p>
-            <p className="celebration-note">
-              Password screen is ready and working smoothly! Next up: we can build the Birthday Wishes, Memories Timeline, and Photo Gallery pages whenever you're ready.
-            </p>
-            <div className="celebration-actions">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsUnlocked(false)
-                  setPassword('')
-                }}
-                className="kawaii-btn reset-btn"
-              >
-                <span>Lock Again / Test Again ♡</span>
-              </button>
-            </div>
-          </div>
+          <video
+            ref={unlockVideoRef}
+            className="unlock-celebration-video"
+            src="/videos/unlock-celebration.mp4"
+            autoPlay
+            playsInline
+            controls
+            aria-label="Birthday celebration video"
+          />
         </div>
       )}
     </div>
