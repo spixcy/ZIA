@@ -306,6 +306,20 @@ export function PasswordScreen({
             loop
             playsInline
             aria-label="Birthday celebration video"
+            onTimeUpdate={(event) => {
+              const video = event.currentTarget
+              const progress = video.parentElement?.querySelector('sakuga-progress')
+              if (progress && Number.isFinite(video.duration) && video.duration > 0) {
+                progress.set(video.currentTime / video.duration)
+              }
+            }}
+            onEnded={(event) => {
+              event.currentTarget.parentElement?.querySelector('sakuga-progress')?.set(1)
+            }}
+          />
+          <sakuga-progress
+            className="unlock-video-progress"
+            label="Video progress"
           />
         </div>
       )}
