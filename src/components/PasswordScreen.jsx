@@ -270,7 +270,7 @@ export function PasswordScreen({
               </button>
 
             <sakuga-tooltip
-              text={SITE_CONFIG.defaultHint}
+              text="Your birthday"
               label="Show password hint"
               className="password-hint-tooltip"
             >
@@ -279,20 +279,11 @@ export function PasswordScreen({
 
               <button
                 type="button"
-                onClick={handleUseDefaultPassword}
-                className="kawaii-btn test-btn"
-                title="Fills Zia's birthday (13122006)"
-              >
-                <span>Quick Test (13122006) 🎂</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 className="kawaii-btn sound-btn"
                 title={soundEnabled ? "Mute cute sounds" : "Unmute cute sounds"}
               >
-                <span>{soundEnabled ? 'Sound: On 🔔' : 'Sound: Muted 🔕'}</span>
+                <span>{soundEnabled ? 'Sound: On' : 'Sound: Muted'}</span>
               </button>
             </div>
 
