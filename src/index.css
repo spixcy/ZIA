@@ -343,112 +343,64 @@ html, body {
 }
 
 /* =========================================================
-   Functional HTML Input Slot (Centered on the Pill)
+   Sakuga Anime VFX Input Field
    ========================================================= */
-.input-slot-container {
+.sakuga-input-container {
   position: absolute;
-  left: 27.09%;
-  top: 35.25%;
-  width: 45.69%;
-  height: 7.08%;
+  left: 26.8%;
+  top: 35.8%;
+  width: 46.4%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 3.92%;
-  cursor: text;
-  z-index: 15;
-  border-radius: 9999px;
-  transition: box-shadow 0.25s ease, transform 0.15s ease;
+  justify-content: center;
+  z-index: 20;
 }
 
-.slot-focused {
-  box-shadow: inset 0 0 0 2px rgba(255, 133, 157, 0.7), 0 0 14px rgba(255, 133, 157, 0.35);
-}
-
-/* Visual Dot/Text Display Layer */
-.dots-display-layer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 100%;
-  flex: 1;
-  overflow: hidden;
-}
-
-/* Placeholder row of 8 dots */
-.placeholder-dots-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1.35vw, 22px);
-  opacity: 0.22;
-}
-
-.kawaii-dot-placeholder {
-  width: clamp(10px, 1.2vw, 20px);
-  height: clamp(10px, 1.2vw, 20px);
-  border-radius: 50%;
-  background-color: var(--color-brown-outline);
-}
-
-/* Active typed password dots row */
-.password-dots-row {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 1.35vw, 22px);
-}
-
-.kawaii-dot {
-  width: clamp(10px, 1.2vw, 20px);
-  height: clamp(10px, 1.2vw, 20px);
-  border-radius: 50%;
-  background-color: var(--color-brown-outline);
-  animation: dotPop 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes dotPop {
-  0% { transform: scale(0.3); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-/* Revealed text mode */
-.revealed-text-row {
-  display: flex;
-  align-items: center;
-}
-
-.revealed-password-text {
-  font-family: var(--font-display);
-  font-size: clamp(15px, 1.6vw, 24px);
-  font-weight: 700;
-  color: var(--color-brown-outline);
-  letter-spacing: clamp(4px, 0.5vw, 8px);
-}
-
-.kawaii-blinking-cursor {
-  display: inline-block;
-  width: 3px;
-  height: clamp(14px, 1.4vw, 22px);
-  background-color: var(--color-brown-outline);
-  margin-left: 8px;
-  border-radius: 2px;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Native invisible HTML input on top */
-.native-html-input {
-  position: absolute;
-  inset: 0;
+.sakuga-password-field {
   width: 100%;
-  height: 100%;
-  opacity: 0;
+  display: block;
+  /* Sakuga Anime VFX Palette matching reference screenshot */
+  --sk-input-width: 100%;
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #9b95c9;
+  --sk-soft: #b8b3ff;
+  --sk-acc: #ff5fa8;
+  --sk-r: 24px;
+  --sk-bw: 3.2px;
+  /* Multi-ring anime outline + lilac drop-shadow matching the sakuga-input screenshot */
+  --sk-sh: 0 0 0 3.5px #ffffff, 0 0 0 6.5px #ff5fa8, 8px 9px 0 #b8b3ff;
+}
+
+.sakuga-password-field::part(input) {
+  height: clamp(52px, 5vw, 65px);
+  box-sizing: border-box;
+  padding: 12px 64px 12px 24px;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #1d1a4a;
   cursor: text;
-  font-size: 16px;
-  z-index: 1;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.sakuga-password-field::part(input):focus {
+  /* Vibrant anime aura when focused and typing */
+  --sk-sh: 0 0 0 3.5px #ffffff, 0 0 0 7px #ff3b94, 9px 10px 0 #a29bfe;
+}
+
+.sakuga-eye-toggle {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 36px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Kawaii Eye Toggle Button */
