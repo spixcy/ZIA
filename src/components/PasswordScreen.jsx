@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react'
 import confetti from 'canvas-confetti'
 import { SITE_CONFIG } from '../config'
 import { PasswordEyeIcon } from './PasswordEyeIcon'
-import { FloatingHearts } from './FloatingHearts'
+import { FloatingIcons } from './FloatingIcons'
+import { BottomClouds } from './BottomClouds'
 import { playTypePop, playCatMew, playSuccessChime, playErrorBoop } from '../utils/sound'
 
 export function PasswordScreen({
@@ -162,8 +163,8 @@ export function PasswordScreen({
 
   return (
     <div className="page-wrapper">
-      {/* Ambient Floating Hearts */}
-      <FloatingHearts />
+      {/* Continuously looping floating icons — hearts, sparkles, notes, flowers */}
+      <FloatingIcons />
 
       {/* Main Responsive Canvas Stage */}
       <div className={`screen-canvas ${shake ? 'canvas-shake' : ''}`}>
@@ -271,24 +272,45 @@ export function PasswordScreen({
 
               <button
                 type="button"
+                onClick={() => setShowHint(!showHint)}
+                className="kawaii-btn hint-btn"
+                title="Show password hint"
+              >
+                <span>Need Hint? 💡</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleUseDefaultPassword}
+                className="kawaii-btn test-btn"
+                title="Fill in the password"
+              >
+                <span>Quick Test ({SITE_CONFIG.defaultDisplayPassword}) 👆</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 className="kawaii-btn sound-btn"
                 title={soundEnabled ? "Mute cute sounds" : "Unmute cute sounds"}
               >
-                <span>{soundEnabled ? 'Sound: On' : 'Sound: Muted'}</span>
+                <span>{soundEnabled ? 'Sound: On 🔔' : 'Sound: Off 🔇'}</span>
               </button>
-              <sakuga-tooltip
-                text="Your birthday"
-                label="Show password hint"
-                className="password-hint-tooltip"
-              >
-                <span>?</span>
-              </sakuga-tooltip>
             </div>
+
+            {showHint && (
+              <div className="hint-card" role="status">
+                <p>🎂 Think about a special date...</p>
+                <p className="hint-sub">Format: <code>DDMMYYYY</code></p>
+              </div>
+            )}
 
           </div>
         </div>
       </div>
+
+      {/* Fluffy Bottom Clouds Framing */}
+      <BottomClouds />
 
       {/* Celebration Unlock Modal */}
       {isUnlocked && (
