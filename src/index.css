@@ -687,7 +687,7 @@ html, body {
 .unlock-video-progress {
   position: absolute;
   left: 50%;
-  top: 58%;
+  top: 30%;
   transform: translateX(-50%);
   width: min(42vw, 520px);
   --sk-progress-width: 100%;
