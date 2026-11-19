@@ -285,6 +285,15 @@ export function PasswordScreen({
               >
                 <span>?</span>
               </sakuga-tooltip>
+
+              <button
+                type="button"
+                onClick={handleUseDefaultPassword}
+                className="kawaii-btn test-btn"
+                title="Fill the password for testing"
+              >
+                <span>Quick Test</span>
+              </button>
             </div>
 
           </div>
