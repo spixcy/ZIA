@@ -1,19 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react'
 import confetti from 'canvas-confetti'
 import { SITE_CONFIG } from '../config'
-import { PasswordEyeIcon } from './PasswordEyeIcon'
 import { FloatingIcons } from './FloatingIcons'
 import { BottomClouds } from './BottomClouds'
 import { playTypePop, playCatMew, playSuccessChime, playErrorBoop } from '../utils/sound'
 
 export function PasswordScreen({
   initialValue = '',
-  initialShowPassword = true,
+  initialShowPassword,
   initialIsUnlocked = false,
   onUnlockSuccess
 }) {
   const [password, setPassword] = useState(initialValue)
-  const [showPassword, setShowPassword] = useState(initialShowPassword)
   const [isFocused, setIsFocused] = useState(false)
   const [shake, setShake] = useState(false)
   const [errorText, setErrorText] = useState('')
@@ -30,9 +28,8 @@ export function PasswordScreen({
   // Sync props when query params change
   useEffect(() => {
     if (initialValue) setPassword(initialValue)
-    if (initialShowPassword !== undefined) setShowPassword(initialShowPassword)
     if (initialIsUnlocked !== undefined) setIsUnlocked(initialIsUnlocked)
-  }, [initialValue, initialShowPassword, initialIsUnlocked])
+  }, [initialValue, initialIsUnlocked])
 
   // Sync state to sakuga input element
   useEffect(() => {
@@ -251,30 +248,13 @@ export function PasswordScreen({
           >
             <sakuga-input
               ref={sakugaInputRef}
-              type={showPassword ? 'text' : 'password'}
+              type="text"
               placeholder="Type something"
               label="Enter Birthday Password"
               class="sakuga-password-field"
               value={password}
             ></sakuga-input>
 
-            {/* Functional Kawaii Eye Icon Toggle Button */}
-            <PasswordEyeIcon
-              isOpen={showPassword}
-              onClick={(e) => {
-                e.stopPropagation()
-                const nextState = !showPassword
-                setShowPassword(nextState)
-                if (sakugaInputRef.current) {
-                  sakugaInputRef.current.setAttribute('type', nextState ? 'text' : 'password')
-                  if (sakugaInputRef.current.inp) {
-                    sakugaInputRef.current.inp.type = nextState ? 'text' : 'password'
-                  }
-                  sakugaInputRef.current.focus?.()
-                }
-              }}
-              className="sakuga-eye-toggle"
-            />
           </div>
 
           {/* Controls & Action Buttons Positioned Directly Below Card & Above Clouds */}
