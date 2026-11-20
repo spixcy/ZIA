@@ -51,9 +51,21 @@ html, body {
 }
 
 .unlocked-main-area {
+  position: relative;
   min-height: 100vh;
   width: 100%;
   background: #a9d495 url('/assets/unlocked-picnic-bg.png') center / cover no-repeat;
+}
+
+.unlocked-navigation {
+  position: absolute;
+  top: clamp(18px, 4vh, 42px);
+  right: clamp(18px, 4vw, 48px);
+  --sk-card: #fff8ec;
+  --sk-ink: #493526;
+  --sk-soft: #f4a2a8;
+  --sk-pri: #ed8894;
+  --sk-acc: #d96d7c;
 }
 
 /* =========================================================
