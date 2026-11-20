@@ -60,7 +60,12 @@ html, body {
 .unlocked-navigation {
   position: absolute;
   top: clamp(18px, 4vh, 42px);
-  right: clamp(18px, 4vw, 48px);
+  right: 12px;
+  transform: scale(1.45);
+  transform-origin: top right;
+  --sk-bw: 4px;
+  --sk-r: 16px;
+  --sk-sh: 7px 8px 0 #f4a2a8;
   --sk-card: #fff8ec;
   --sk-ink: #493526;
   --sk-soft: #f4a2a8;
