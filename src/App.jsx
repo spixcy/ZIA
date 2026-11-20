@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { PasswordScreen } from './components/PasswordScreen'
 import { MeadowHome } from './components/MeadowHome'
+import { GlobalMusicPlayer } from './components/GlobalMusicPlayer'
 
 export default function App() {
   // Check if URL has ?page=home or ?unlocked=true for direct testing
@@ -11,6 +12,15 @@ export default function App() {
     }
     return false
   })
+  const audioRef = useRef(null)
+  const [playBlocked, setPlayBlocked] = useState(false)
+
+  const startMusic = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = 0.35
+    audio.play().then(() => setPlayBlocked(false)).catch(() => setPlayBlocked(true))
+  }
 
   // Keep URL query param synced if changed
   useEffect(() => {
@@ -39,10 +49,12 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <audio ref={audioRef} src="/music/our-song.mp3" loop preload="auto" />
+      <GlobalMusicPlayer audioRef={audioRef} playBlocked={playBlocked} onPlayBlocked={setPlayBlocked} />
       {isUnlocked ? (
         <MeadowHome onLockScreen={handleLock} />
       ) : (
-        <PasswordScreen onUnlockSuccess={handleUnlock} />
+        <PasswordScreen onUnlockSuccess={handleUnlock} onCorrectPassword={startMusic} />
       )}
     </div>
   )

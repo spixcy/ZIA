@@ -9,7 +9,8 @@ export function PasswordScreen({
   initialValue = '',
   initialShowPassword,
   initialIsUnlocked = false,
-  onUnlockSuccess
+  onUnlockSuccess,
+  onCorrectPassword
 }) {
   const [password, setPassword] = useState(initialValue)
   const [isFocused, setIsFocused] = useState(false)
@@ -95,6 +96,7 @@ export function PasswordScreen({
     )
 
     if (isCorrect) {
+      onCorrectPassword?.()
       if (soundEnabled) playSuccessChime()
       triggerSuccess()
     } else {
