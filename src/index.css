@@ -737,3 +737,973 @@ html, body {
   box-shadow: 0 6px 0 var(--color-brown-outline);
 }
 
+
+
+/* =========================================================
+   Interactive Meadow Homepage
+   ========================================================= */
+.meadow-viewport-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #9ac25d;
+  font-family: var(--font-body);
+}
+
+.meadow-background-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/meadow-bg.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* Ambient sunlight glints on meadow */
+.meadow-ambient-glints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.meadow-glint {
+  position: absolute;
+  color: #fff9d6;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  animation: glintPulse 3.5s ease-in-out infinite alternate;
+}
+
+.meadow-glint.glint-1 {
+  bottom: 14%;
+  right: 8%;
+  font-size: 26px;
+  animation-delay: 0.2s;
+}
+
+.meadow-glint.glint-2 {
+  top: 22%;
+  left: 45%;
+  font-size: 18px;
+  animation-delay: 1.2s;
+}
+
+.meadow-glint.glint-3 {
+  bottom: 28%;
+  left: 48%;
+  font-size: 20px;
+  animation-delay: 2s;
+}
+
+@keyframes glintPulse {
+  0% { transform: scale(0.85) rotate(0deg); opacity: 0.45; }
+  100% { transform: scale(1.2) rotate(15deg); opacity: 0.95; }
+}
+
+/* =========================================================
+   Left Navigation Cards Column
+   ========================================================= */
+.meadow-cards-column {
+  position: absolute;
+  left: clamp(28px, 3.2vw, 56px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(350px, 36vw, 495px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.2vh, 24px);
+  z-index: 10;
+  perspective: 1200px;
+}
+
+/* =========================================================
+   Interactive 3D Tilt Card
+   ========================================================= */
+.meadow-nav-card {
+  position: relative;
+  width: 100%;
+  height: clamp(152px, 22.8vh, 216px);
+  border-radius: clamp(24px, 2.2vw, 32px);
+  /* Translucent cream/white frosted glass matching reference */
+  background: linear-gradient(135deg, rgba(255, 255, 253, 0.86) 0%, rgba(254, 251, 242, 0.78) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 32px rgba(28, 48, 16, 0.16), 0 3px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  padding: clamp(14px, 1.8vw, 24px) clamp(18px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  user-select: none;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  outline: none;
+}
+
+.meadow-nav-card:focus-visible {
+  outline: 3px solid #ff70ad;
+  outline-offset: 4px;
+}
+
+.card-specular-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-inner-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+/* Illustration on left of card */
+.card-illustration-wrap {
+  flex-shrink: 0;
+  width: clamp(100px, 10vw, 140px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon-art {
+  max-width: 100%;
+  max-height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(44, 29, 17, 0.12));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.meadow-nav-card:hover .card-icon-art {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.camera-art {
+  transform-origin: center bottom;
+}
+
+.music-art {
+  transform-origin: center center;
+}
+
+.envelope-art {
+  transform-origin: center center;
+}
+
+/* Right Content of card */
+.card-content-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.card-handwritten-title {
+  font-family: 'Caveat', 'Satisfy', cursive;
+  font-size: clamp(38px, 3.8vw, 56px);
+  font-weight: 700;
+  color: #2c1d11;
+  line-height: 1.05;
+  margin: 0 0 clamp(6px, 1vh, 12px) 0;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Card 1: Overlapping Polaroids */
+.card-polaroids-group {
+  position: relative;
+  height: clamp(50px, 6.2vh, 72px);
+  width: clamp(140px, 14vw, 190px);
+  display: flex;
+  align-items: center;
+}
+
+.mini-polaroid {
+  position: absolute;
+  width: clamp(44px, 4.2vw, 62px);
+  height: clamp(52px, 5.2vw, 74px);
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+  padding: 3px 3px 12px 3px;
+  transition: transform 0.25s ease;
+}
+
+.pol-left {
+  left: 0;
+  transform: rotate(-10deg) translateY(2px);
+  z-index: 1;
+}
+
+.pol-center {
+  left: 32%;
+  transform: rotate(0deg) translateY(-2px);
+  z-index: 2;
+}
+
+.pol-right {
+  left: 64%;
+  transform: rotate(11deg) translateY(3px);
+  z-index: 3;
+}
+
+.meadow-nav-card:hover .pol-left {
+  transform: rotate(-16deg) translateY(0) scale(1.04);
+}
+
+.meadow-nav-card:hover .pol-center {
+  transform: rotate(0deg) translateY(-6px) scale(1.06);
+}
+
+.meadow-nav-card:hover .pol-right {
+  transform: rotate(17deg) translateY(2px) scale(1.04);
+}
+
+.mini-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.photo-tint-1 {
+  background: linear-gradient(135deg, #a8c092 0%, #d8e5b6 100%);
+}
+
+.photo-tint-2 {
+  background: linear-gradient(135deg, #b5caa0 0%, #e8edd4 100%);
+}
+
+.photo-tint-3 {
+  background: linear-gradient(135deg, #9bb582 0%, #cde0ad 100%);
+}
+
+/* Card 2: Music Progress & Play triangle */
+.card-soundtrack-preview {
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-progress-pill-track {
+  position: relative;
+  width: 100%;
+  height: clamp(8px, 0.9vh, 11px);
+  border-radius: 9999px;
+  background: rgba(170, 180, 150, 0.38);
+  overflow: visible;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: rgba(135, 148, 118, 0.75);
+}
+
+.mini-progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(12px, 1.2vw, 16px);
+  height: clamp(12px, 1.2vw, 16px);
+  border-radius: 50%;
+  background: #9ba888;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.meadow-nav-card:hover .mini-progress-thumb {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.mini-play-triangle {
+  color: rgba(135, 148, 118, 0.65);
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1;
+  padding-left: 2px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.meadow-nav-card:hover .mini-play-triangle {
+  color: #7b8d65;
+  transform: translateX(3px);
+}
+
+/* Card 3: Mailbox decorative horizontal lines */
+.card-stationery-lines {
+  width: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.8vh, 9px);
+  padding-top: 4px;
+}
+
+.stationery-line {
+  height: clamp(3px, 0.4vh, 5px);
+  border-radius: 9999px;
+  background: rgba(170, 180, 150, 0.42);
+  display: block;
+}
+
+.stationery-line.line-1 { width: 95%; }
+.stationery-line.line-2 { width: 88%; }
+.stationery-line.line-3 { width: 75%; }
+
+.meadow-nav-card:hover .stationery-line {
+  background: rgba(150, 165, 130, 0.6);
+}
+
+/* Discreet lock button at bottom-left */
+.discreet-lock-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 28px;
+  z-index: 15;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  color: #4a3425;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.discreet-lock-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   Destination Section Modals / Overlays
+   ========================================================= */
+.section-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(30, 48, 20, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section-modal-container {
+  background: #fffdf9;
+  border: 3.5px solid #5c3d2e;
+  border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(20, 36, 12, 0.3), 0 8px 0 #5c3d2e;
+  width: 100%;
+  max-width: 960px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(24px, 3.2vw, 42px);
+  animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.section-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+  border-bottom: 2px dashed #ebd8c8;
+  padding-bottom: 20px;
+}
+
+.back-to-meadow-btn {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  background: #f7f3ea;
+  color: #5c3d2e;
+  border: 2.5px solid #5c3d2e;
+  box-shadow: 0 3px 0 #5c3d2e;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.back-to-meadow-btn:hover {
+  background: #fff8ee;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #5c3d2e;
+}
+
+.back-to-meadow-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #5c3d2e;
+}
+
+.section-title-wrap {
+  width: 100%;
+}
+
+.section-script-title {
+  font-family: 'Caveat', 'Satisfy', cursive;
+  font-size: clamp(44px, 4.5vw, 64px);
+  font-weight: 700;
+  color: #2c1d11;
+  margin: 0;
+  line-height: 1;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #7a5c4d;
+  margin: 4px 0 0 0;
+}
+
+/* =========================================================
+   Memories Modal Grid
+   ========================================================= */
+.polaroid-scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+  padding: 10px 4px 20px 4px;
+}
+
+.scrapbook-polaroid-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(44, 29, 17, 0.12);
+  padding: 14px 14px 22px 14px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.scrapbook-polaroid-card:hover {
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow: 0 16px 36px rgba(44, 29, 17, 0.22);
+  z-index: 10;
+}
+
+.washi-tape-strip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 22px;
+  background: rgba(255, 215, 140, 0.65);
+  border-left: 2px dashed rgba(220, 180, 100, 0.5);
+  border-right: 2px dashed rgba(220, 180, 100, 0.5);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fbf7f0;
+  border: 1.5px solid #efe4d6;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.polaroid-placeholder-graphic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #9c8072;
+}
+
+.placeholder-cam-icon {
+  font-size: 36px;
+}
+
+.placeholder-tip {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: #a48a7c;
+}
+
+.polaroid-caption-area {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.polaroid-caption-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #3e2a1e;
+}
+
+.polaroid-caption-date {
+  font-size: 13px;
+  color: #8c7163;
+}
+
+.polaroid-tag-pill {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+  background: #fdf0f2;
+  color: #d15671;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid #f9ccd5;
+}
+
+/* Lightbox Modal */
+.photo-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-polaroid-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.lightbox-photo-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fbf6ee;
+  border: 2px dashed #e2d2c0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-camera-icon {
+  font-size: 54px;
+  margin-bottom: 8px;
+}
+
+.lightbox-placeholder-hint {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #3e2a1e;
+}
+
+.lightbox-sub {
+  font-size: 13px;
+  color: #846859;
+  margin-top: 4px;
+}
+
+.lightbox-info {
+  margin-top: 18px;
+}
+
+.close-lightbox-btn {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  background: #ff859d;
+  color: #ffffff;
+  border: 2px solid #5c3d2e;
+  box-shadow: 0 3px 0 #5c3d2e;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Soundtracks Section Styling
+   ========================================================= */
+.soundtrack-content-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.vinyl-player-card {
+  position: relative;
+  width: clamp(200px, 24vw, 280px);
+  aspect-ratio: 1 / 1;
+  background: #f6efe4;
+  border: 3px solid #5c3d2e;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(44, 29, 17, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinning-vinyl-disc {
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #252338 0%, #171524 60%, #0d0c14 100%);
+  border: 3px solid #363252;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinning-vinyl-disc.is-spinning {
+  animation: spinRecord 4s linear infinite;
+}
+
+@keyframes spinRecord {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-center-label {
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background: #7395ae;
+  border: 3px solid #557a95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.vinyl-star {
+  font-size: 10px;
+  color: #ffe066;
+}
+
+.now-playing-panel {
+  flex: 1;
+  min-width: 260px;
+}
+
+.now-playing-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #3b5f7d;
+  background: #eaf3fa;
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid #bcd8ed;
+}
+
+.track-hero-title {
+  font-family: 'Caveat', cursive;
+  font-size: 42px;
+  font-weight: 700;
+  color: #2b1d14;
+  margin: 6px 0 2px 0;
+  line-height: 1.1;
+}
+
+.track-hero-artist {
+  font-size: 16px;
+  font-weight: 700;
+  color: #6d5345;
+  margin: 0;
+}
+
+.track-hero-note {
+  font-size: 14px;
+  color: #8c7264;
+  margin: 4px 0 16px 0;
+}
+
+.scrubber-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.time-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c7264;
+}
+
+.scrubber-track {
+  flex: 1;
+  height: 8px;
+  background: #ebd8c8;
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+}
+
+.scrubber-fill {
+  height: 100%;
+  background: #ff859d;
+  border-radius: 9999px;
+}
+
+.scrubber-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  background: #5c3d2e;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.playback-buttons-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.player-round-btn {
+  background: #ffffff;
+  border: 2px solid #5c3d2e;
+  box-shadow: 0 3px 0 #5c3d2e;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.skip-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+  color: #5c3d2e;
+}
+
+.play-pause-main-btn {
+  width: 54px;
+  height: 54px;
+  font-size: 20px;
+  background: #ff859d;
+  color: #ffffff;
+}
+
+.player-round-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #5c3d2e;
+}
+
+.playlist-list-wrap {
+  border-top: 2px dashed #ebd8c8;
+  padding-top: 20px;
+}
+
+.playlist-heading {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: #3e2a1e;
+  margin-bottom: 12px;
+}
+
+.playlist-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: #fbf7f0;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-item:hover, .playlist-item.active-track {
+  background: #fff0f3;
+  border-color: #ffcad4;
+  transform: translateX(4px);
+}
+
+.track-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9c8072;
+  width: 20px;
+}
+
+.track-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.track-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: #3e2a1e;
+}
+
+.track-artist-sub {
+  font-size: 12px;
+  color: #8c7264;
+}
+
+.track-length {
+  font-size: 13px;
+  color: #9c8072;
+}
+
+/* =========================================================
+   Mailbox Section Styling
+   ========================================================= */
+.letter-envelope-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.vintage-stationery-sheet {
+  background: #fffefb;
+  border: 2px solid #5c3d2e;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(44, 29, 17, 0.12);
+  padding: clamp(24px, 3.5vw, 44px);
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  background-image: repeating-linear-gradient(#fffefb, #fffefb 31px, #f4ece4 31px, #f4ece4 32px);
+  line-height: 32px;
+}
+
+.stamp-and-postmark {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.stationery-stamp {
+  background: #ffecf0;
+  border: 2px dashed #ff9bb0;
+  color: #c94663;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.postmark-circle {
+  font-size: 9px;
+  font-weight: 800;
+  color: #a48574;
+  letter-spacing: 0.1em;
+}
+
+.letter-salutation {
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  color: #3e2a1e;
+  margin: 0 0 12px 0;
+}
+
+.letter-paragraph {
+  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
+  font-size: 20px;
+  color: #442e22;
+  margin: 0 0 16px 0;
+  line-height: 32px;
+}
+
+.letter-closing {
+  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
+  font-size: 20px;
+  color: #442e22;
+  margin-top: 24px;
+  line-height: 32px;
+}
+
+.letter-signature {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  color: #c94663;
+}
+
+.stationery-bottom-doodle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: #a48574;
+  font-size: 18px;
+}
