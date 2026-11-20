@@ -6,11 +6,13 @@ export default function App() {
 
   return (
     <div className="app-container">
-      <PasswordScreen
+      {isUnlocked ? (
+        <main className="unlocked-main-area" aria-label="Unlocked website area" />
+      ) : <PasswordScreen
         onUnlockSuccess={() => {
           setIsUnlocked(true)
         }}
-      />
+      />}
     </div>
   )
 }

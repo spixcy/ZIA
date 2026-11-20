@@ -148,11 +148,6 @@ export function PasswordScreen({
       startVelocity: 45,
     })
 
-    if (onUnlockSuccess) {
-      setTimeout(() => {
-        onUnlockSuccess()
-      }, 2000)
-    }
   }
 
   // Trigger error feedback
@@ -327,9 +322,9 @@ export function PasswordScreen({
             src="/videos/unlock-celebration.mp4"
             autoPlay
             muted
-            loop
             playsInline
             aria-label="Birthday celebration video"
+            onEnded={() => onUnlockSuccess?.()}
           />
         </div>
       )}
