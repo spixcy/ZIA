@@ -830,9 +830,9 @@ html, body {
   height: clamp(152px, 22.8vh, 216px);
   border-radius: clamp(24px, 2.2vw, 32px);
   /* Translucent cream/white frosted glass matching reference */
-  background: linear-gradient(135deg, rgba(255, 255, 253, 0.68) 0%, rgba(254, 251, 242, 0.60) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(135deg, rgba(255, 255, 253, 0.30) 0%, rgba(254, 251, 242, 0.24) 100%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
   border: 2px solid rgba(255, 255, 255, 0.75);
   box-shadow: 0 12px 32px rgba(28, 48, 16, 0.16), 0 3px 8px rgba(0, 0, 0, 0.04);
   cursor: pointer;
