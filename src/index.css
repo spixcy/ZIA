@@ -1619,93 +1619,22 @@ html, body {
 }
 
 /* =========================================================
-   Mailbox Section Styling
+   Mailbox Section: empty content area ready for future notes
    ========================================================= */
-.letter-envelope-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 10px 0;
+.mailbox-empty-space {
+  min-height: clamp(260px, 48vh, 520px);
+  display: grid;
+  place-items: center;
+  margin: 12px 0 8px;
+  border: 2px dashed rgba(92, 61, 46, 0.2);
+  border-radius: 22px;
+  background: rgba(255, 254, 251, 0.58);
 }
 
-.vintage-stationery-sheet {
-  background: #fffefb;
-  border: 2px solid #5c3d2e;
-  border-radius: 20px;
-  box-shadow: 0 12px 32px rgba(44, 29, 17, 0.12);
-  padding: clamp(24px, 3.5vw, 44px);
-  max-width: 680px;
-  width: 100%;
-  position: relative;
-  background-image: repeating-linear-gradient(#fffefb, #fffefb 31px, #f4ece4 31px, #f4ece4 32px);
-  line-height: 32px;
-}
-
-.stamp-and-postmark {
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.stationery-stamp {
-  background: #ffecf0;
-  border: 2px dashed #ff9bb0;
-  color: #c94663;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.postmark-circle {
-  font-size: 9px;
-  font-weight: 800;
-  color: #a48574;
-  letter-spacing: 0.1em;
-}
-
-.letter-salutation {
-  font-family: 'Caveat', cursive;
-  font-size: 34px;
-  color: #3e2a1e;
-  margin: 0 0 12px 0;
-}
-
-.letter-paragraph {
-  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
-  font-size: 20px;
-  color: #442e22;
-  margin: 0 0 16px 0;
-  line-height: 32px;
-}
-
-.letter-closing {
-  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
-  font-size: 20px;
-  color: #442e22;
-  margin-top: 24px;
-  line-height: 32px;
-}
-
-.letter-signature {
-  font-family: 'Caveat', cursive;
-  font-size: 30px;
-  font-weight: 700;
-  color: #c94663;
-}
-
-.stationery-bottom-doodle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
-  color: #a48574;
-  font-size: 18px;
+.mailbox-empty-heart {
+  color: rgba(201, 70, 99, 0.45);
+  font-size: 38px;
+  line-height: 1;
 }
 
 
