@@ -863,8 +863,8 @@ html, body {
 .meadow-nav-card.card-mailbox {
   background-color: rgba(255, 255, 247, 0.24);
   background-image: linear-gradient(rgba(255, 255, 247, 0.28), rgba(255, 255, 247, 0.28)), url('/assets/mailbox-bg.jpe');
-  background-size: auto 300%;
-  background-position: center;
+  background-size: auto 220%;
+  background-position: center 28%;
 }
 
 .meadow-nav-card:focus-visible {
