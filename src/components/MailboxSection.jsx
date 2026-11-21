@@ -29,8 +29,8 @@ export function MailboxSection({ onBack }) {
       {!isUnlocked ? (
         <section className="mailbox-gate-panel">
           <span className="mailbox-gate-envelope" aria-hidden="true">💌</span>
-          <h1>Someone left you a little surprise ♡</h1>
-          <p>Only someone special knows the secret...</p>
+          <h1>Enter the first day we went out</h1>
+          <p>to unlock ♡</p>
           <form className="mailbox-gate-form" onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="mailbox-password">Secret password</label>
             <sakuga-input
