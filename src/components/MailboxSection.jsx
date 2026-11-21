@@ -33,17 +33,18 @@ export function MailboxSection({ onBack }) {
           <p>Only someone special knows the secret...</p>
           <form className="mailbox-gate-form" onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="mailbox-password">Secret password</label>
-            <input
+            <sakuga-input
               id="mailbox-password"
-              type="password"
+              type="text"
               value={password}
-              onChange={(event) => {
-                setPassword(event.target.value)
+              onInput={(event) => {
+                setPassword(event.currentTarget.value)
                 if (error) setError('')
               }}
               placeholder="Enter the secret password..."
-              autoComplete="off"
-              autoFocus
+              label="Secret password"
+              class="sakuga-password-field mailbox-sakuga-field"
+              autocomplete="off"
             />
             <button type="submit">Unlock my letter ♡</button>
           </form>
