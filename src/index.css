@@ -830,9 +830,9 @@ html, body {
   height: clamp(152px, 22.8vh, 216px);
   border-radius: clamp(24px, 2.2vw, 32px);
   /* Translucent cream/white frosted glass matching reference */
-  background: linear-gradient(135deg, rgba(255, 255, 253, 0.86) 0%, rgba(254, 251, 242, 0.78) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(135deg, rgba(255, 255, 253, 0.68) 0%, rgba(254, 251, 242, 0.60) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 2px solid rgba(255, 255, 255, 0.75);
   box-shadow: 0 12px 32px rgba(28, 48, 16, 0.16), 0 3px 8px rgba(0, 0, 0, 0.04);
   cursor: pointer;
@@ -1670,10 +1670,10 @@ html, body {
   text-align: center;
   border: 1px solid rgba(255, 250, 238, 0.42);
   border-radius: 30px;
-  background: rgba(255, 250, 238, 0.28);
+  background: rgba(255, 250, 238, 0.12);
   box-shadow: 0 12px 32px rgba(34, 49, 20, 0.12);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
