@@ -30,6 +30,7 @@ function AppContent() {
   }, [])
 
   const handleUnlock = () => {
+    music.play()
     setIsUnlocked(true)
     const url = new URL(window.location.href)
     url.searchParams.set('page', 'home')
@@ -49,7 +50,7 @@ function AppContent() {
       {isUnlocked ? (
         <MeadowHome onLockScreen={handleLock} />
       ) : (
-        <PasswordScreen onUnlockSuccess={handleUnlock} onCorrectPassword={music.play} />
+        <PasswordScreen onUnlockSuccess={handleUnlock} />
       )}
     </div>
   )
