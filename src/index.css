@@ -1519,29 +1519,6 @@ html, body {
   display: block;
 }
 
-/* "A Little Note" Interactive Ribbon Tag */
-.st-little-note-tag {
-  position: absolute;
-  top: 18px;
-  right: 28px;
-  z-index: 20;
-  padding: 6px 14px;
-  background: #fffcee;
-  border: 1.5px dashed #2b4166;
-  border-radius: 999px;
-  color: #1f355c;
-  font: 700 13px 'Caveat', cursive;
-  cursor: pointer;
-  box-shadow: 0 3px 8px rgba(15, 30, 60, 0.12);
-  transform: rotate(3deg);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
-  user-select: none;
-}
-.st-little-note-tag:hover {
-  transform: rotate(0deg) scale(1.08) translateY(-2px);
-  background: #ffffff;
-  box-shadow: 0 6px 14px rgba(15, 30, 60, 0.18);
-}
 
 /* Journal Header */
 .st-journal-header {
@@ -2279,127 +2256,6 @@ html, body {
   width: 100%;
 }
 
-/* ═════════════════════════════════════════════════════════
-   "A LITTLE NOTE" MODAL POP-UP CARD
-   ═════════════════════════════════════════════════════════ */
-.st-note-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: rgba(10, 20, 40, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: modalFadeIn 0.25s ease both;
-}
-
-.st-note-paper-sheet {
-  position: relative;
-  width: min(100%, 480px);
-  background: #fffdf5;
-  padding: 36px 30px 42px;
-  border: 2px solid #2b4166;
-  border-radius: 12px;
-  box-shadow:
-    0 16px 40px rgba(10, 25, 55, 0.3),
-    0 6px 0 #2b4166;
-  transform: rotate(-1.5deg);
-  animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.st-note-close-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #f2e9dc;
-  border: 1.5px solid #2b4166;
-  color: #2b4166;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.15s ease;
-}
-.st-note-close-btn:hover {
-  transform: scale(1.15);
-  background: #ffffff;
-}
-
-.st-note-washi {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  width: 60px;
-  height: 20px;
-  background: rgba(100, 140, 210, 0.6);
-  border: 1px solid rgba(50, 85, 160, 0.35);
-  border-radius: 2px;
-}
-
-.st-note-date {
-  font-family: 'Nunito', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #6a82a8;
-  text-transform: uppercase;
-}
-
-.st-note-title {
-  font-family: 'Dancing Script', 'Caveat', cursive;
-  font-size: 28px;
-  font-weight: 700;
-  color: #1a3258;
-  margin: 6px 0 10px;
-}
-
-.st-note-divider {
-  width: 80%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #6a8ec2 50%, transparent);
-  margin-bottom: 16px;
-}
-
-.st-note-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.st-note-body p {
-  font-family: 'Caveat', cursive;
-  font-size: 20px;
-  font-weight: 500;
-  color: #2b3e5c;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.st-note-signoff {
-  font-family: 'Dancing Script', cursive;
-  font-size: 22px;
-  font-weight: 700;
-  color: #1f355c;
-  text-align: right;
-  margin-top: 18px;
-}
-
-.st-note-stamp {
-  position: absolute;
-  bottom: 16px;
-  left: 24px;
-  font-size: 24px;
-  opacity: 0.7;
-}
-
 /* Responsive tweaks for Soundtracks */
 @media (max-width: 640px) {
   .soundtracks-journal-book {
@@ -2410,11 +2266,6 @@ html, body {
   }
   .st-header-doodles {
     display: none;
-  }
-  .st-little-note-tag {
-    position: static;
-    margin-bottom: 8px;
-    align-self: flex-start;
   }
 }
 

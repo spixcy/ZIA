@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { useMusicPlayer } from '../context/MusicPlayerContext'
-import { MUSIC_SCRAPBOOK_NOTE } from '../data/musicLibrary'
 import { playStickerClick } from '../utils/sound'
 
 const formatTime = (secs) => {
@@ -26,8 +25,6 @@ export function SoundtracksSection({ onBack }) {
   })
   const [isShuffle, setIsShuffle] = useState(false)
   const [repeatMode, setRepeatMode] = useState('off') // 'off' | 'all' | 'one'
-  const [showNote, setShowNote] = useState(false)
-
   // Save favourites
   const toggleFavourite = (songId, e) => {
     e?.stopPropagation()
@@ -118,18 +115,6 @@ export function SoundtracksSection({ onBack }) {
           <img src="/assets/bunting_banner.png" alt="" draggable="false" />
         </div>
 
-        {/* "A Little Note" Interactive Ribbon Tag */}
-        <button
-          type="button"
-          className="st-little-note-tag"
-          onClick={() => {
-            try { playStickerClick() } catch {}
-            setShowNote(true)
-          }}
-          title="Open a special note ♡"
-        >
-          <span>{MUSIC_SCRAPBOOK_NOTE.tag}</span>
-        </button>
 
         {/* ── Journal Header ── */}
         <div className="st-journal-header">
@@ -447,41 +432,6 @@ export function SoundtracksSection({ onBack }) {
           </div>
         )}
 
-        {/* ── "A Little Note" Handwritten Pop-up Modal Card ── */}
-        {showNote && (
-          <div
-            className="st-note-modal-overlay"
-            onClick={() => setShowNote(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="A little note for you"
-          >
-            <div
-              className="st-note-paper-sheet"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="st-note-close-btn"
-                onClick={() => setShowNote(false)}
-                aria-label="Close note"
-              >
-                ✕
-              </button>
-              <span className="st-note-washi" aria-hidden="true" />
-              <span className="st-note-date">{MUSIC_SCRAPBOOK_NOTE.date}</span>
-              <h3 className="st-note-title">{MUSIC_SCRAPBOOK_NOTE.title}</h3>
-              <div className="st-note-divider" aria-hidden="true" />
-              <div className="st-note-body">
-                {MUSIC_SCRAPBOOK_NOTE.message.split('\n\n').map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-              <p className="st-note-signoff">{MUSIC_SCRAPBOOK_NOTE.signOff}</p>
-              <div className="st-note-stamp" aria-hidden="true">💙</div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )
