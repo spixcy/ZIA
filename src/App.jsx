@@ -15,6 +15,10 @@ function AppContent() {
     return false
   })
 
+  useEffect(() => {
+    if (isUnlocked) music.play()
+  }, [])
+
   // Keep URL query param synced if changed
   useEffect(() => {
     const handlePopState = () => {
@@ -41,13 +45,13 @@ function AppContent() {
   }
 
   return (
-    <MusicPlayerProvider><div className="app-container">
+    <div className="app-container">
       {isUnlocked ? (
         <MeadowHome onLockScreen={handleLock} />
       ) : (
         <PasswordScreen onUnlockSuccess={handleUnlock} onCorrectPassword={music.play} />
       )}
-    </div></MusicPlayerProvider>
+    </div>
   )
 }
 

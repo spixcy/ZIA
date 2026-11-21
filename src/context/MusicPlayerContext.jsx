@@ -49,8 +49,10 @@ export function MusicPlayerProvider({ children }) {
     setTime(0)
     setDuration(0)
     setError('')
-    audio.src = track?.src || ''
-    if (track) audio.load()
+    if (track && audio.src !== new URL(track.src, window.location.href).href) {
+      audio.src = track.src
+      audio.load()
+    }
   }, [index])
 
   const play = async () => {
@@ -70,5 +72,5 @@ export function MusicPlayerProvider({ children }) {
   const seek = (value) => { if (audioRef.current && duration) audioRef.current.currentTime = Math.max(0, Math.min(duration, value)) }
   const value = useMemo(() => ({ tracks: MUSIC_LIBRARY, track, index, playing, time, duration, error, audioRef, play, pause, toggle, next, previous, select, seek }), [track, index, playing, time, duration, error])
 
-  return <MusicContext.Provider value={value}><audio ref={audioRef} loop={false} preload="metadata" />{children}</MusicContext.Provider>
+  return <MusicContext.Provider value={value}><audio ref={audioRef} src={track?.src} loop={false} preload="auto" />{children}</MusicContext.Provider>
 }
