@@ -1,0 +1,25 @@
+.vinyl-mini-player {
+  position: fixed; z-index: 80; right: 22px; bottom: 20px; width: 260px; min-height: 108px;
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border: 2px solid #614331; border-radius: 16px; background: rgba(255, 249, 231, .92);
+  box-shadow: 0 8px 22px rgba(37, 47, 20, .25); backdrop-filter: blur(7px);
+}
+.vinyl-mini-disc { position: relative; flex: 0 0 82px; width: 82px; height: 82px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: repeating-radial-gradient(circle,#191724 0 2px,#2c2936 3px 4px,#111019 5px 7px); box-shadow: 0 3px 8px #47372966; }
+.vinyl-mini-disc.playing { animation: vinyl-rotate 4s linear infinite; }
+@keyframes vinyl-rotate { to { transform: rotate(360deg); } }
+.vinyl-mini-disc img,.mini-cover-fallback { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #e9d2a6; display:grid;place-items:center; }
+.mini-disc-grooves { position:absolute;inset:10px;border:1px solid #ffffff20;border-radius:50%;box-shadow:inset 0 0 0 8px #ffffff0b; }
+.vinyl-mini-meta { flex:1; min-width:0; display:grid; gap:3px; color:#412e21; }
+.vinyl-mini-meta strong { font:700 15px var(--font-display); overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.vinyl-mini-meta small { font:600 12px var(--font-body); }
+.vinyl-mini-progress { height:4px;background:#d9c4a8;border-radius:5px;overflow:hidden;margin:3px 0; }
+.vinyl-mini-progress span { display:block;height:100%;background:#d8798b; }
+.vinyl-mini-controls { display:flex;align-items:center;gap:10px; }
+.vinyl-mini-controls button { border:0;background:none;color:#493526;cursor:pointer;font-weight:800; }
+.vinyl-mini-controls button:nth-child(2) { background:#e98598;width:26px;height:26px;border-radius:50%; }
+.vinyl-center-art { width:96px;height:96px;position:relative;border-radius:50%;object-fit:cover;border:3px solid #d7b78c; }
+.music-seek { flex:1;min-width:50px;accent-color:#d8798b; }
+.music-error { color:#a94452;font-size:13px; }
+.empty-music-library { display:grid;justify-items:center;gap:14px;padding:32px;text-align:center; }
+.playlist-item { width:100%;text-align:left;border:0;cursor:pointer;color:inherit;font:inherit; }
+@media(max-width:600px) { .vinyl-mini-player{right:12px;bottom:12px;width:224px;min-height:90px;padding:9px}.vinyl-mini-disc{flex-basis:68px;width:68px;height:68px} }

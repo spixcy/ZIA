@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { PasswordScreen } from './components/PasswordScreen'
 import { MeadowHome } from './components/MeadowHome'
+import { MusicPlayerProvider } from './context/MusicPlayerContext'
+import { useMusicPlayer } from './context/MusicPlayerContext'
 
-export default function App() {
+function AppContent() {
+  const music = useMusicPlayer()
   // Check if URL has ?page=home or ?unlocked=true for direct testing
   const [isUnlocked, setIsUnlocked] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -38,12 +41,14 @@ export default function App() {
   }
 
   return (
-    <div className="app-container">
+    <MusicPlayerProvider><div className="app-container">
       {isUnlocked ? (
         <MeadowHome onLockScreen={handleLock} />
       ) : (
-        <PasswordScreen onUnlockSuccess={handleUnlock} />
+        <PasswordScreen onUnlockSuccess={handleUnlock} onCorrectPassword={music.play} />
       )}
-    </div>
+    </div></MusicPlayerProvider>
   )
 }
+
+export default function App() { return <MusicPlayerProvider><AppContent /></MusicPlayerProvider> }

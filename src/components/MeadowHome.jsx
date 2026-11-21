@@ -3,12 +3,14 @@ import { TiltCard } from './TiltCard'
 import { MemoriesSection } from './MemoriesSection'
 import { SoundtracksSection } from './SoundtracksSection'
 import { MailboxSection } from './MailboxSection'
+import { VinylMiniPlayer } from './VinylMiniPlayer'
 
 export function MeadowHome({ onLockScreen }) {
   const [activeSection, setActiveSection] = useState(null)
 
   return (
     <div className="meadow-viewport-container">
+      {activeSection !== 'soundtracks' && <VinylMiniPlayer />}
       {/* Meadow Full-Screen Background Image Layer */}
       <div className="meadow-background-canvas" aria-hidden="true" />
 
