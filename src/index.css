@@ -1635,7 +1635,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #668c3f url('/assets/unlocked-picnic-bg.png') center / cover no-repeat;
+  background: #668c3f url('/assets/mailbox-picnic-bg.png') center / cover no-repeat;
 }
 
 .mailbox-experience::before {
