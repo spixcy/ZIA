@@ -1391,252 +1391,1031 @@ html, body {
 }
 
 /* =========================================================
-   Soundtracks Section Styling
+   Soundtracks Section — Vintage Blue Scrapbook Experience
    ========================================================= */
-.soundtrack-content-row {
+
+/* Backdrop Overlay */
+.soundtracks-journal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: flex;
-  flex-wrap: wrap;
-  gap: 36px;
   align-items: center;
-  margin-bottom: 32px;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  background: rgba(14, 25, 45, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: modalFadeIn 0.3s ease both;
+  overflow-y: auto;
 }
 
-.vinyl-player-card {
+/* Occasional Ambient Butterfly */
+.soundtracks-ambient-butterfly {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: clamp(45px, 5.5vw, 65px);
+  z-index: 105;
+  pointer-events: none;
+  animation: stButterflyDrift 24s ease-in-out infinite;
+}
+.soundtracks-butterfly-wing {
+  width: 100%;
+  animation: butterflyFlap 0.35s ease-in-out infinite alternate;
+}
+.soundtracks-butterfly-wing img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(10, 25, 60, 0.25));
+}
+@keyframes stButterflyDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+  35% { transform: translate(-30px, 18px) rotate(-4deg); opacity: 0.95; }
+  70% { transform: translate(25px, -12px) rotate(3deg); opacity: 0.85; }
+}
+
+/* Main Scrapbook Journal Container */
+.soundtracks-journal-book {
   position: relative;
-  width: clamp(200px, 24vw, 280px);
-  aspect-ratio: 1 / 1;
-  background: #f6efe4;
-  border: 3px solid #5c3d2e;
-  border-radius: 24px;
-  box-shadow: 0 8px 24px rgba(44, 29, 17, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  max-width: 960px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #fcf9f2;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(70, 110, 180, 0.035) 0, rgba(70, 110, 180, 0.035) 12px, transparent 12px, transparent 24px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  border: 3.5px solid #2b4166;
+  border-radius: 30px;
+  box-shadow:
+    0 24px 60px rgba(15, 30, 60, 0.3),
+    0 8px 0 #2b4166;
+  padding: clamp(24px, 3.8vw, 42px);
+  animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.spinning-vinyl-disc {
-  width: 86%;
-  height: 86%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #252338 0%, #171524 60%, #0d0c14 100%);
-  border: 3px solid #363252;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Custom Journal Scrollbar */
+.soundtracks-journal-book::-webkit-scrollbar {
+  width: 8px;
+}
+.soundtracks-journal-book::-webkit-scrollbar-track {
+  background: rgba(43, 65, 102, 0.06);
+  border-radius: 999px;
+}
+.soundtracks-journal-book::-webkit-scrollbar-thumb {
+  background: rgba(70, 110, 175, 0.45);
+  border-radius: 999px;
+}
+.soundtracks-journal-book::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 65, 102, 0.7);
 }
 
-.spinning-vinyl-disc.is-spinning {
-  animation: spinRecord 4s linear infinite;
+/* Blue Gingham Washi Tape Corners */
+.st-tape {
+  position: absolute;
+  z-index: 25;
+  width: clamp(42px, 6vw, 55px);
+  height: clamp(18px, 2.5vw, 22px);
+  background: rgba(105, 145, 210, 0.65);
+  border: 1px solid rgba(55, 90, 160, 0.35);
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(10, 25, 60, 0.15);
+  backdrop-filter: blur(1.5px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 4px,
+    transparent 4px,
+    transparent 8px
+  ), repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+.st-tape.tape-tl { top: -10px; left: 28px; transform: rotate(-8deg); }
+.st-tape.tape-tr { top: -10px; right: 28px; transform: rotate(8deg); }
+.st-tape.tape-bl { bottom: -10px; left: 28px; transform: rotate(6deg); }
+.st-tape.tape-br { bottom: -10px; right: 28px; transform: rotate(-7deg); }
+
+/* Decorative Blue Bunting Banner at top */
+.st-decor-bunting {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(380px, 70vw);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.st-decor-bunting img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-@keyframes spinRecord {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+/* "A Little Note" Interactive Ribbon Tag */
+.st-little-note-tag {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  z-index: 20;
+  padding: 6px 14px;
+  background: #fffcee;
+  border: 1.5px dashed #2b4166;
+  border-radius: 999px;
+  color: #1f355c;
+  font: 700 13px 'Caveat', cursive;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(15, 30, 60, 0.12);
+  transform: rotate(3deg);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+  user-select: none;
+}
+.st-little-note-tag:hover {
+  transform: rotate(0deg) scale(1.08) translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 30, 60, 0.18);
 }
 
-.vinyl-center-label {
-  width: 36%;
-  height: 36%;
-  border-radius: 50%;
-  background: #7395ae;
-  border: 3px solid #557a95;
+/* Journal Header */
+.st-journal-header {
+  position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+  border-bottom: 2px dashed rgba(70, 110, 180, 0.25);
+  padding-bottom: 18px;
+  padding-top: 8px;
+}
+
+.st-back-button {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  background: #f7f3ea;
+  color: #2b4166;
+  border: 2.2px solid #2b4166;
+  box-shadow: 0 3px 0 #2b4166;
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.st-back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #2b4166;
+  background: #ffffff;
+}
+
+.st-header-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.st-script-heading {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-size: clamp(34px, 5.5vw, 46px);
+  font-weight: 700;
+  color: #1a3258;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.st-script-sub {
+  font-family: 'Caveat', 'Nunito', cursive;
+  font-size: clamp(17px, 2.8vw, 21px);
+  color: #4a668f;
+  margin: 0;
+}
+
+.st-header-doodles {
+  position: absolute;
+  right: 130px;
+  top: 24px;
+  display: flex;
+  gap: 10px;
+  font-size: 16px;
+  color: #7899c7;
+  user-select: none;
+}
+
+/* Showcase Row: Turntable + Now Playing */
+.st-player-showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 40px);
   align-items: center;
   justify-content: center;
+  margin-bottom: 34px;
+}
+
+/* Turntable Platter Frame */
+.st-turntable-frame {
+  position: relative;
+  width: clamp(220px, 28vw, 290px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Torn paper & Gingham mat behind vinyl */
+.st-turntable-mat {
+  position: absolute;
+  inset: -6px;
+  background: #f4ecdc;
+  border: 2.5px solid #2b4166;
+  border-radius: 26px;
+  box-shadow:
+    0 10px 24px rgba(20, 35, 70, 0.18),
+    0 3px 0 #2b4166;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(80, 120, 190, 0.08) 0,
+    rgba(80, 120, 190, 0.08) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  transform: rotate(-1.5deg);
+}
+
+/* Spinning Navy Vinyl Record */
+.st-vinyl-record {
+  position: relative;
+  z-index: 5;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 18px rgba(10, 25, 55, 0.35));
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-vinyl-record.is-spinning {
+  animation: spinRecord 4.5s linear infinite;
+}
+
+.st-vinyl-grooves-base {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Album Cover in center of vinyl */
+.st-vinyl-center-cover {
+  position: absolute;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(15, 30, 60, 0.4), inset 0 0 6px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #7395ae;
+}
+
+.st-vinyl-artwork {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-vinyl-fallback-label {
   color: #ffffff;
-  font-size: 11px;
+  font-size: 18px;
+}
+
+.st-vinyl-spindle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #e6c875 0%, #a18136 70%, #4a3811 100%);
+  border-radius: 50%;
+  border: 1.5px solid #2a2010;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* Turntable Tonearm */
+.st-turntable-arm {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 70px;
+  height: 110px;
+  pointer-events: none;
+  transform-origin: 56px 14px;
+  transform: rotate(-18deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.st-turntable-arm.arm-on-record {
+  transform: rotate(8deg);
+}
+
+.arm-pivot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  background: #2b4166;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.arm-lever {
+  position: absolute;
+  top: 14px;
+  right: 13px;
+  width: 4px;
+  height: 75px;
+  background: linear-gradient(to right, #cfd8e8, #7d96be);
+  border-radius: 2px;
+  transform: rotate(-10deg);
+}
+
+.arm-head {
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  width: 12px;
+  height: 20px;
+  background: #1f355c;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+  transform: rotate(15deg);
+}
+
+/* Floating Musical Notes Animation */
+.st-floating-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+.note-item {
+  position: absolute;
+  color: #3b609c;
+  font-size: 18px;
+  user-select: none;
+  animation: noteFloatUp 3s ease-out infinite;
+}
+.note-item.n-1 { left: 25%; bottom: 40px; animation-delay: 0s; }
+.note-item.n-2 { left: 45%; bottom: 35px; animation-delay: 0.8s; font-size: 22px; }
+.note-item.n-3 { right: 30%; bottom: 45px; animation-delay: 1.6s; }
+.note-item.n-4 { right: 15%; bottom: 30px; animation-delay: 2.3s; font-size: 20px; }
+
+@keyframes noteFloatUp {
+  0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: translateY(-70px) scale(1.1) rotate(20deg); opacity: 0; }
+}
+
+/* Now Playing Scrapbook Card */
+.st-now-playing-card {
+  flex: 1;
+  min-width: min(100%, 310px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  padding: clamp(18px, 3.2vw, 26px);
+  border: 2px solid #2b4166;
+  border-radius: 20px;
+  box-shadow:
+    0 8px 20px rgba(15, 30, 60, 0.1),
+    0 3px 0 #2b4166;
+  transform: rotate(0.6deg);
+}
+
+/* Status Row: Pill + Equalizer + Favourite */
+.st-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-status-pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f355c;
+  background: #eaf1fa;
+  border: 1.5px solid #a8c4ea;
+  padding: 3px 12px;
+  border-radius: 12px;
+  user-select: none;
+}
+
+/* Equalizer Dancing Sound Wave */
+.st-soundwave-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+.eq-bar {
+  width: 3.5px;
+  height: 4px;
+  background: #4a7bb5;
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+.st-soundwave-bars.is-active .bar-1 { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+.st-soundwave-bars.is-active .bar-2 { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+.st-soundwave-bars.is-active .bar-3 { animation: eqBounce 0.8s ease-in-out 0.3s infinite alternate; }
+.st-soundwave-bars.is-active .bar-4 { animation: eqBounce 0.6s ease-in-out 0.1s infinite alternate; }
+.st-soundwave-bars.is-active .bar-5 { animation: eqBounce 0.75s ease-in-out 0.25s infinite alternate; }
+
+@keyframes eqBounce {
+  0% { height: 4px; }
+  100% { height: 17px; }
+}
+
+/* Favourite Heart Button */
+.st-fav-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.st-fav-btn:hover {
+  transform: scale(1.25);
+}
+.st-fav-btn.is-favourite {
+  animation: heartPulse 1.6s ease-in-out infinite;
+}
+
+/* Song Title & Artist */
+.st-song-title {
+  font-family: 'Caveat', 'Dancing Script', cursive;
+  font-size: clamp(30px, 4.5vw, 38px);
+  font-weight: 700;
+  color: #1a3258;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.st-song-artist {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #55729c;
+  margin: 0;
+}
+
+/* Pinned Personal Note */
+.st-song-personal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fbf7ec;
+  border: 1px dashed #b5caa8;
+  border-left: 3px solid #6b93c8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 4px 0 6px;
+}
+.st-song-personal-note .note-pin {
+  font-size: 13px;
+  line-height: 1.2;
+}
+.st-song-personal-note .note-text {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b4166;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Scrubber Bar */
+.st-scrubber-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.st-time-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5a759e;
+  min-width: 32px;
+  text-align: center;
+}
+
+.st-range-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.st-seek-slider {
+  width: 100%;
+  height: 7px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #3b609c 0%,
+    #3b609c var(--seek-pct, 0%),
+    #d6e3f5 var(--seek-pct, 0%),
+    #d6e3f5 100%
+  );
+  border: 1px solid #a8c4ea;
+}
+.st-seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1f355c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(10, 25, 60, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.st-seek-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Controls Row */
+.st-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 18px);
+  margin-top: 6px;
+}
+
+.st-ctrl-btn {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.st-mode-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  opacity: 0.55;
+  padding: 6px;
+}
+.st-mode-btn.is-active {
+  opacity: 1;
+  transform: scale(1.15);
+  filter: drop-shadow(0 2px 4px rgba(40, 75, 140, 0.3));
+}
+
+.st-round-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #2b4166;
+  box-shadow: 0 3px 0 #2b4166;
+  color: #2b4166;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-round-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #2b4166;
+}
+.st-round-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2b4166;
+}
+
+.st-main-play-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #2b4166;
+  border: 2.5px solid #2b4166;
+  box-shadow: 0 4px 0 #16243b, 0 6px 14px rgba(20, 40, 80, 0.2);
+  color: #ffffff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-main-play-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #16243b, 0 10px 18px rgba(20, 40, 80, 0.26);
+  background: #1f3252;
+}
+.st-main-play-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #16243b;
+}
+
+.st-audio-error {
+  color: #a83244;
+  font-size: 13px;
   font-weight: 700;
   text-align: center;
 }
 
-.vinyl-star {
-  font-size: 10px;
-  color: #ffe066;
+/* ═════════════════════════════════════════════════════════
+   REDESIGNED SCRAPBOOK PLAYLIST SECTION
+   ═════════════════════════════════════════════════════════ */
+.st-playlist-section {
+  border-top: 2px dashed rgba(70, 110, 180, 0.3);
+  padding-top: 24px;
 }
 
-.now-playing-panel {
-  flex: 1;
-  min-width: 260px;
+.st-playlist-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 
-.now-playing-badge {
-  display: inline-block;
+.st-playlist-title {
   font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 22px);
+  color: #1f355c;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.st-playlist-title small {
   font-size: 13px;
-  font-weight: 700;
-  color: #3b5f7d;
-  background: #eaf3fa;
-  padding: 4px 12px;
-  border-radius: 14px;
-  border: 1px solid #bcd8ed;
+  color: #6a82a6;
+  font-weight: 600;
 }
 
-.track-hero-title {
+.st-playlist-hint {
   font-family: 'Caveat', cursive;
-  font-size: 42px;
-  font-weight: 700;
-  color: #2b1d14;
-  margin: 6px 0 2px 0;
-  line-height: 1.1;
+  font-size: 15px;
+  color: #4a668f;
 }
 
-.track-hero-artist {
+/* Individual Scrapbook Song Cards Grid */
+.st-playlist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-song-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 16px);
+  padding: 12px clamp(12px, 2vw, 18px);
+  background: #fdfaf3;
+  border: 1.5px solid #d5dfec;
+  border-radius: 14px;
+  box-shadow: 0 3px 6px rgba(15, 30, 60, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  user-select: none;
+}
+
+.st-song-card:hover {
+  transform: translateX(4px) translateY(-2px);
+  background: #ffffff;
+  border-color: #6a8ec2;
+  box-shadow: 0 6px 14px rgba(15, 30, 60, 0.12);
+}
+
+.st-song-card.is-active-card {
+  background: #f2f7fd;
+  border: 2px solid #3b609c;
+  box-shadow:
+    0 6px 16px rgba(30, 55, 100, 0.16),
+    0 2px 0 #2b4166;
+  transform: translateX(6px) translateY(-2px);
+}
+
+/* Corner Tape on Song Card */
+.st-card-tape {
+  position: absolute;
+  top: -5px;
+  right: 18px;
+  width: 28px;
+  height: 10px;
+  background: rgba(100, 140, 205, 0.4);
+  border: 1px solid rgba(50, 85, 150, 0.25);
+  border-radius: 2px;
+  transform: rotate(5deg);
+}
+
+/* Song Number Badge */
+.st-card-number {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6b86ad;
+  min-width: 26px;
+}
+.st-song-card.is-active-card .st-card-number {
+  color: #1f355c;
+}
+
+/* Album Art Mini Stamp Thumbnail */
+.st-card-thumb-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(10, 25, 55, 0.15);
+  background: #e9f0f9;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.st-card-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.st-card-thumb-placeholder {
   font-size: 16px;
+  color: #7a94b8;
+}
+.st-card-playing-disc {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  font-size: 12px;
+  line-height: 1;
+  animation: spinRecord 2.5s linear infinite;
+}
+
+/* Song Info in Card */
+.st-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.st-card-song-title {
+  font-family: var(--font-display);
   font-weight: 700;
-  color: #6d5345;
+  font-size: 15px;
+  color: #1f3458;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-playing-chip {
+  font-family: 'Caveat', cursive;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #3b609c;
+  padding: 1px 8px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.st-card-artist {
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: #55729c;
   margin: 0;
 }
 
-.track-hero-note {
+.st-card-custom-note {
+  font-family: 'Caveat', cursive;
   font-size: 14px;
-  color: #8c7264;
-  margin: 4px 0 16px 0;
+  color: #2b4870;
+  margin: 0;
+  font-style: italic;
 }
 
-.scrubber-bar-wrap {
+/* Card Actions: Duration & Fav */
+.st-card-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 16px 0;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.time-code {
-  font-size: 12px;
-  font-weight: 700;
-  color: #8c7264;
-}
-
-.scrubber-track {
-  flex: 1;
-  height: 8px;
-  background: #ebd8c8;
-  border-radius: 9999px;
-  position: relative;
+.st-card-fav-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
   cursor: pointer;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.st-card-fav-btn:hover {
+  transform: scale(1.3);
 }
 
-.scrubber-fill {
-  height: 100%;
-  background: #ff859d;
-  border-radius: 9999px;
+.st-card-duration {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6a84ab;
+  min-width: 32px;
+  text-align: right;
 }
 
-.scrubber-handle {
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
-  background: #5c3d2e;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+/* Empty Shelf Fallback */
+.st-empty-shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 40px;
+  text-align: center;
+}
+.st-empty-vinyl {
+  width: 110px;
+}
+.st-empty-vinyl img {
+  width: 100%;
 }
 
-.playback-buttons-row {
+/* ═════════════════════════════════════════════════════════
+   "A LITTLE NOTE" MODAL POP-UP CARD
+   ═════════════════════════════════════════════════════════ */
+.st-note-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(10, 20, 40, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-top: 14px;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.25s ease both;
 }
 
-.player-round-btn {
-  background: #ffffff;
-  border: 2px solid #5c3d2e;
-  box-shadow: 0 3px 0 #5c3d2e;
+.st-note-paper-sheet {
+  position: relative;
+  width: min(100%, 480px);
+  background: #fffdf5;
+  padding: 36px 30px 42px;
+  border: 2px solid #2b4166;
+  border-radius: 12px;
+  box-shadow:
+    0 16px 40px rgba(10, 25, 55, 0.3),
+    0 6px 0 #2b4166;
+  transform: rotate(-1.5deg);
+  animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.st-note-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
+  background: #f2e9dc;
+  border: 1.5px solid #2b4166;
+  color: #2b4166;
+  font-size: 12px;
+  font-weight: 800;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.15s ease;
+}
+.st-note-close-btn:hover {
+  transform: scale(1.15);
+  background: #ffffff;
 }
 
-.skip-btn {
-  width: 42px;
-  height: 42px;
-  font-size: 16px;
-  color: #5c3d2e;
+.st-note-washi {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 60px;
+  height: 20px;
+  background: rgba(100, 140, 210, 0.6);
+  border: 1px solid rgba(50, 85, 160, 0.35);
+  border-radius: 2px;
 }
 
-.play-pause-main-btn {
-  width: 54px;
-  height: 54px;
+.st-note-date {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #6a82a8;
+  text-transform: uppercase;
+}
+
+.st-note-title {
+  font-family: 'Dancing Script', 'Caveat', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a3258;
+  margin: 6px 0 10px;
+}
+
+.st-note-divider {
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6a8ec2 50%, transparent);
+  margin-bottom: 16px;
+}
+
+.st-note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.st-note-body p {
+  font-family: 'Caveat', cursive;
   font-size: 20px;
-  background: #ff859d;
-  color: #ffffff;
+  font-weight: 500;
+  color: #2b3e5c;
+  line-height: 1.6;
+  margin: 0;
 }
 
-.player-round-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #5c3d2e;
-}
-
-.playlist-list-wrap {
-  border-top: 2px dashed #ebd8c8;
-  padding-top: 20px;
-}
-
-.playlist-heading {
-  font-family: var(--font-display);
-  font-size: 18px;
-  color: #3e2a1e;
-  margin-bottom: 12px;
-}
-
-.playlist-items-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.playlist-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 16px;
-  background: #fbf7f0;
-  border-radius: 12px;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.playlist-item:hover, .playlist-item.active-track {
-  background: #fff0f3;
-  border-color: #ffcad4;
-  transform: translateX(4px);
-}
-
-.track-number {
-  font-size: 14px;
+.st-note-signoff {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
   font-weight: 700;
-  color: #9c8072;
-  width: 20px;
+  color: #1f355c;
+  text-align: right;
+  margin-top: 18px;
 }
 
-.track-meta {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.st-note-stamp {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  font-size: 24px;
+  opacity: 0.7;
 }
 
-.track-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15px;
-  color: #3e2a1e;
-}
-
-.track-artist-sub {
-  font-size: 12px;
-  color: #8c7264;
-}
-
-.track-length {
-  font-size: 13px;
-  color: #9c8072;
+/* Responsive tweaks for Soundtracks */
+@media (max-width: 640px) {
+  .soundtracks-journal-book {
+    padding: 20px 14px 28px;
+  }
+  .st-turntable-frame {
+    width: 200px;
+  }
+  .st-header-doodles {
+    display: none;
+  }
+  .st-little-note-tag {
+    position: static;
+    margin-bottom: 8px;
+    align-self: flex-start;
+  }
 }
 
 /* =========================================================
