@@ -117,3 +117,51 @@ export function playErrorBoop() {
     osc.stop(ctx.currentTime + 0.2)
   } catch {}
 }
+
+// Gentle scrapbook sticker placement / month click
+export function playStickerClick() {
+  try {
+    const ctx = getAudioContext()
+    if (!ctx) return
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+
+    osc.type = 'sine'
+    const baseFreq = 620 + Math.random() * 60
+    osc.frequency.setValueAtTime(baseFreq, ctx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.06)
+
+    gain.gain.setValueAtTime(0.09, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.start()
+    osc.stop(ctx.currentTime + 0.06)
+  } catch {}
+}
+
+// Gentle page turn / memory paper rustle
+export function playPageRustle() {
+  try {
+    const ctx = getAudioContext()
+    if (!ctx) return
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(320, ctx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.14)
+
+    gain.gain.setValueAtTime(0.06, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.start()
+    osc.stop(ctx.currentTime + 0.14)
+  } catch {}
+}
+
