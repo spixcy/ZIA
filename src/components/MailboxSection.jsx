@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { MailboxLetter } from './MailboxLetter'
 
 const MAILBOX_PASSWORD = '10112024'
 
@@ -19,6 +20,11 @@ export function MailboxSection({ onBack }) {
     setError("Oops! That's not quite the secret ♡ Try again!")
   }
 
+  /* After unlock, hand off entirely to the letter page */
+  if (isUnlocked) {
+    return <MailboxLetter onBack={onBack} />
+  }
+
   return (
     <div className="mailbox-experience" role="dialog" aria-modal="true" aria-label="Mailbox">
       <div className="mailbox-experience-bg" aria-hidden="true" />
@@ -26,35 +32,29 @@ export function MailboxSection({ onBack }) {
         ← Back to Meadow 🌿
       </button>
 
-      {!isUnlocked ? (
-        <section className="mailbox-gate-panel">
-          <span className="mailbox-gate-envelope" aria-hidden="true">💌</span>
-          <h1>Enter the first day we went out</h1>
-          <p>to unlock ♡</p>
-          <form className="mailbox-gate-form" onSubmit={handleSubmit}>
-            <label className="sr-only" htmlFor="mailbox-password">Secret password</label>
-            <sakuga-input
-              id="mailbox-password"
-              type="text"
-              value={password}
-              onInput={(event) => {
-                setPassword(event.currentTarget.value)
-                if (error) setError('')
-              }}
-              placeholder="Enter the secret password..."
-              label="Secret password"
-              class="sakuga-password-field mailbox-sakuga-field"
-              autocomplete="off"
-            />
-            <button type="submit">Unlock my letter ♡</button>
-          </form>
-          {error && <p className="mailbox-gate-error" role="alert">{error}</p>}
-        </section>
-      ) : (
-        <section className="mailbox-gate-panel mailbox-empty-panel" aria-label="Mailbox content area">
-          <span className="mailbox-empty-heart" aria-hidden="true">♡</span>
-        </section>
-      )}
+      <section className="mailbox-gate-panel">
+        <span className="mailbox-gate-envelope" aria-hidden="true">💌</span>
+        <h1>Enter the first day we went out</h1>
+        <p>to unlock ♡</p>
+        <form className="mailbox-gate-form" onSubmit={handleSubmit}>
+          <label className="sr-only" htmlFor="mailbox-password">Secret password</label>
+          <sakuga-input
+            id="mailbox-password"
+            type="text"
+            value={password}
+            onInput={(event) => {
+              setPassword(event.currentTarget.value)
+              if (error) setError('')
+            }}
+            placeholder="Enter the secret password..."
+            label="Secret password"
+            class="sakuga-password-field mailbox-sakuga-field"
+            autocomplete="off"
+          />
+          <button type="submit">Unlock my letter ♡</button>
+        </form>
+        {error && <p className="mailbox-gate-error" role="alert">{error}</p>}
+      </section>
     </div>
   )
 }
