@@ -847,21 +847,24 @@ html, body {
 }
 
 .meadow-nav-card.card-memories {
+  background-color: rgba(255, 255, 247, 0.24);
   background-image: linear-gradient(rgba(255, 255, 247, 0.28), rgba(255, 255, 247, 0.28)), url('/assets/memories-bg.jpe');
-  background-size: cover;
-  background-position: center 42%;
+  background-size: auto 300%;
+  background-position: center;
 }
 
 .meadow-nav-card.card-soundtracks {
+  background-color: rgba(255, 255, 247, 0.24);
   background-image: linear-gradient(rgba(255, 255, 247, 0.28), rgba(255, 255, 247, 0.28)), url('/assets/soundtracks-bg.jpe');
-  background-size: cover;
-  background-position: center 42%;
+  background-size: auto 300%;
+  background-position: center;
 }
 
 .meadow-nav-card.card-mailbox {
+  background-color: rgba(255, 255, 247, 0.24);
   background-image: linear-gradient(rgba(255, 255, 247, 0.28), rgba(255, 255, 247, 0.28)), url('/assets/mailbox-bg.jpe');
-  background-size: cover;
-  background-position: center 42%;
+  background-size: auto 300%;
+  background-position: center;
 }
 
 .meadow-nav-card:focus-visible {
