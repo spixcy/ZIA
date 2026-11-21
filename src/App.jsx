@@ -30,7 +30,7 @@ function AppContent() {
   }, [])
 
   const handleUnlock = () => {
-    music.play()
+    music.revealAfterTransition()
     setIsUnlocked(true)
     const url = new URL(window.location.href)
     url.searchParams.set('page', 'home')

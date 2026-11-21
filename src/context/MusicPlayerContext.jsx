@@ -58,19 +58,44 @@ export function MusicPlayerProvider({ children }) {
   const play = async () => {
     if (!track || !audioRef.current) return false
     try { await audioRef.current.play(); return true }
-    catch { setError('Tap play to start your song ♡'); setPlaying(false); return false }
+    catch { setPlaying(false); return false }
+  }
+  // Start during the password-submit gesture while muted; the music becomes
+  // audible only when the cat transition finishes and the meadow is revealed.
+  const prepareForTransition = async () => {
+    const audio = audioRef.current
+    if (!track || !audio) return false
+    audio.volume = 0.35
+    audio.muted = true
+    try {
+      await audio.play()
+      setError('')
+      return true
+    } catch {
+      audio.muted = false
+      setPlaying(false)
+      return false
+    }
+  }
+  const revealAfterTransition = async () => {
+    const audio = audioRef.current
+    if (!track || !audio) return false
+    audio.muted = false
+    audio.volume = 0.35
+    if (!audio.paused) return true
+    return play()
   }
   const pause = () => audioRef.current?.pause()
   const toggle = () => playing ? pause() : play()
   const select = (i, autoplay = true) => {
     if (!MUSIC_LIBRARY.length) return
     setIndex((i + MUSIC_LIBRARY.length) % MUSIC_LIBRARY.length)
-    if (autoplay) setTimeout(() => audioRef.current?.play().catch(() => setError('Tap play to start your song ♡')), 0)
+    if (autoplay) setTimeout(() => audioRef.current?.play().catch(() => {}), 0)
   }
   function next(autoplay = true) { select((index + 1) % Math.max(MUSIC_LIBRARY.length, 1), autoplay) }
   function previous() { select((index - 1 + Math.max(MUSIC_LIBRARY.length, 1)) % Math.max(MUSIC_LIBRARY.length, 1), true) }
   const seek = (value) => { if (audioRef.current && duration) audioRef.current.currentTime = Math.max(0, Math.min(duration, value)) }
-  const value = useMemo(() => ({ tracks: MUSIC_LIBRARY, track, index, playing, time, duration, error, audioRef, play, pause, toggle, next, previous, select, seek }), [track, index, playing, time, duration, error])
+  const value = useMemo(() => ({ tracks: MUSIC_LIBRARY, track, index, playing, time, duration, error, audioRef, play, pause, toggle, next, previous, select, seek, prepareForTransition, revealAfterTransition }), [track, index, playing, time, duration, error])
 
   return <MusicContext.Provider value={value}><audio ref={audioRef} src={track?.src} loop={false} preload="auto" />{children}</MusicContext.Provider>
 }

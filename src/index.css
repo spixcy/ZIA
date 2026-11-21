@@ -1621,20 +1621,137 @@ html, body {
 /* =========================================================
    Mailbox Section: empty content area ready for future notes
    ========================================================= */
-.mailbox-empty-space {
-  min-height: clamp(260px, 48vh, 520px);
+.mailbox-experience {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
   display: grid;
   place-items: center;
-  margin: 12px 0 8px;
-  border: 2px dashed rgba(92, 61, 46, 0.2);
-  border-radius: 22px;
-  background: rgba(255, 254, 251, 0.58);
+  overflow: auto;
+  padding: 96px 24px 32px;
+}
+
+.mailbox-experience-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #668c3f url('/assets/unlocked-picnic-bg.png') center / cover no-repeat;
+}
+
+.mailbox-experience::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 38, 16, 0.14);
+}
+
+.mailbox-home-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  border: 2px solid #5c3d2e;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: rgba(255, 251, 242, 0.9);
+  color: #493526;
+  box-shadow: 0 4px 0 #5c3d2e;
+  font: 700 15px var(--font-display);
+  cursor: pointer;
+}
+
+.mailbox-gate-panel {
+  width: min(100%, 540px);
+  padding: clamp(28px, 6vw, 52px);
+  text-align: center;
+  border: 2px solid rgba(92, 61, 46, 0.68);
+  border-radius: 30px;
+  background: rgba(255, 250, 238, 0.86);
+  box-shadow: 0 18px 55px rgba(34, 49, 20, 0.25), 0 7px 0 rgba(92, 61, 46, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.mailbox-gate-envelope {
+  display: block;
+  margin-bottom: 12px;
+  font-size: clamp(36px, 7vw, 52px);
+}
+
+.mailbox-gate-panel h1 {
+  color: #493526;
+  font: 700 clamp(24px, 4vw, 36px) 'Caveat', 'Nunito', cursive;
+  line-height: 1.2;
+}
+
+.mailbox-gate-panel > p {
+  margin-top: 10px;
+  color: #795b46;
+  font-size: 16px;
+}
+
+.mailbox-gate-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.mailbox-gate-form input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 18px;
+  border: 2px solid #d98691;
+  border-radius: 18px;
+  outline: 3px solid rgba(255, 133, 157, 0.2);
+  background: #fffefa;
+  color: #493526;
+  font: 600 17px var(--font-body);
+}
+
+.mailbox-gate-form input:focus {
+  border-color: #b76575;
+  box-shadow: 0 0 0 4px rgba(255, 133, 157, 0.18);
+}
+
+.mailbox-gate-form button {
+  min-height: 54px;
+  border: 2px solid #5c3d2e;
+  border-radius: 18px;
+  background: #ff859d;
+  color: #fff;
+  box-shadow: 0 4px 0 #5c3d2e;
+  font: 700 17px var(--font-display);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mailbox-gate-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #5c3d2e;
+}
+
+.mailbox-gate-error {
+  color: #a53c54 !important;
+  font-weight: 800;
+}
+
+.mailbox-empty-panel {
+  min-height: min(58vh, 480px);
+  display: grid;
+  place-items: center;
 }
 
 .mailbox-empty-heart {
-  color: rgba(201, 70, 99, 0.45);
-  font-size: 38px;
+  color: rgba(201, 70, 99, 0.55);
+  font-size: 46px;
   line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .mailbox-experience { padding: 84px 18px 24px; }
+  .mailbox-home-btn { top: 16px; left: 16px; }
 }
 
 

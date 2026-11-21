@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti'
 import { SITE_CONFIG } from '../config'
 import { FloatingIcons } from './FloatingIcons'
 import { BottomClouds } from './BottomClouds'
+import { useMusicPlayer } from '../context/MusicPlayerContext'
 import { playTypePop, playCatMew, playSuccessChime, playErrorBoop } from '../utils/sound'
 
 export function PasswordScreen({
@@ -20,6 +21,7 @@ export function PasswordScreen({
   const [catBounce, setCatBounce] = useState(false)
   const [showHint, setShowHint] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
+  const music = useMusicPlayer()
 
   const sakugaInputRef = useRef(null)
   const bubbleTimeoutRef = useRef(null)
@@ -95,6 +97,7 @@ export function PasswordScreen({
     )
 
     if (isCorrect) {
+      music.prepareForTransition()
       if (soundEnabled) playSuccessChime()
       triggerSuccess()
     } else {

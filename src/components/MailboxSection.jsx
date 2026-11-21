@@ -1,29 +1,59 @@
-import React from 'react'
+import React, { useState } from 'react'
+
+const MAILBOX_PASSWORD = '10112024'
 
 export function MailboxSection({ onBack }) {
-  return (
-    <div className="section-overlay-backdrop" role="dialog" aria-modal="true" aria-label="Mailbox Section">
-      <div className="section-modal-container mailbox-modal-container">
-        <div className="section-modal-header">
-          <button
-            type="button"
-            className="back-to-meadow-btn"
-            onClick={onBack}
-            aria-label="Back to Meadow"
-          >
-            <span className="back-arrow">←</span>
-            <span>Back to Meadow 🌿</span>
-          </button>
-          <div className="section-title-wrap">
-            <h1 className="section-script-title">mailbox</h1>
-            <p className="section-subtitle">A little space for something special ♡</p>
-          </div>
-        </div>
+  const [password, setPassword] = useState('')
+  const [isUnlocked, setIsUnlocked] = useState(false)
+  const [error, setError] = useState('')
 
-        <main className="mailbox-empty-space" aria-label="Empty mailbox content area">
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    if (password.trim() === MAILBOX_PASSWORD) {
+      setError('')
+      setIsUnlocked(true)
+      return
+    }
+
+    setPassword('')
+    setError("Oops! That's not quite the secret ♡ Try again!")
+  }
+
+  return (
+    <div className="mailbox-experience" role="dialog" aria-modal="true" aria-label="Mailbox">
+      <div className="mailbox-experience-bg" aria-hidden="true" />
+      <button type="button" className="mailbox-home-btn" onClick={onBack}>
+        ← Back to Meadow 🌿
+      </button>
+
+      {!isUnlocked ? (
+        <section className="mailbox-gate-panel">
+          <span className="mailbox-gate-envelope" aria-hidden="true">💌</span>
+          <h1>Someone left you a little surprise ♡</h1>
+          <p>Only someone special knows the secret...</p>
+          <form className="mailbox-gate-form" onSubmit={handleSubmit}>
+            <label className="sr-only" htmlFor="mailbox-password">Secret password</label>
+            <input
+              id="mailbox-password"
+              type="password"
+              value={password}
+              onChange={(event) => {
+                setPassword(event.target.value)
+                if (error) setError('')
+              }}
+              placeholder="Enter the secret password..."
+              autoComplete="off"
+              autoFocus
+            />
+            <button type="submit">Unlock my letter ♡</button>
+          </form>
+          {error && <p className="mailbox-gate-error" role="alert">{error}</p>}
+        </section>
+      ) : (
+        <section className="mailbox-gate-panel mailbox-empty-panel" aria-label="Mailbox content area">
           <span className="mailbox-empty-heart" aria-hidden="true">♡</span>
-        </main>
-      </div>
+        </section>
+      )}
     </div>
   )
 }
