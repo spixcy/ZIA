@@ -3,8 +3,10 @@ import confetti from 'canvas-confetti'
 import { ScrapbookMonthTile } from './ScrapbookMonthTile'
 import { ScrapbookPhotoFrame } from './ScrapbookPhotoFrame'
 import {
-  getAllMonthPhotos,
-  saveMonthPhoto,
+  ALBUM_YEARS,
+  DEFAULT_ALBUM_YEAR,
+  getAllAlbumPhotos,
+  addMonthPhotos,
   deleteMonthPhoto
 } from '../utils/photoStorage'
 import {
@@ -51,20 +53,34 @@ export function MemoriesSection({ onBack }) {
   const videoRef = useRef(null)
 
   // Interactive scrapbook state
-  // Default to January selected so the scrapbook opens directly with a memory view
+  // Default to 2025 album and January selected so the scrapbook opens directly with a memory view
+  const [activeYear, setActiveYear] = useState(DEFAULT_ALBUM_YEAR)
   const [selectedMonth, setSelectedMonth] = useState(MONTHS[0])
-  const [photos, setPhotos] = useState({})
+  const [albums, setAlbums] = useState({ 2025: {}, 2026: {} })
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0)
+  const [pageTurn, setPageTurn] = useState(null) // 'next' | 'prev' | null
+  const [pageSettling, setPageSettling] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
   const [catBubble, setCatBubble] = useState(null)
-  const [zoomedPhoto, setZoomedPhoto] = useState(null)
+  const [isZoomOpen, setIsZoomOpen] = useState(false)
   const toastTimeoutRef = useRef(null)
   const catTimeoutRef = useRef(null)
+  const turnTimersRef = useRef([])
 
-  // Load photos from IndexedDB on mount
+  // Load photos for all album years from IndexedDB on mount
   useEffect(() => {
-    getAllMonthPhotos().then((saved) => {
-      if (saved) setPhotos(saved)
+    getAllAlbumPhotos().then((saved) => {
+      if (saved) setAlbums(saved)
     })
+  }, [])
+
+  // Clean up timers on unmount
+  useEffect(() => {
+    return () => {
+      turnTimersRef.current.forEach((id) => clearTimeout(id))
+      if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current)
+      if (catTimeoutRef.current) clearTimeout(catTimeoutRef.current)
+    }
   }, [])
 
   // Start video playback immediately on mount
@@ -102,21 +118,58 @@ export function MemoriesSection({ onBack }) {
     playPageRustle()
   }
 
+  // Turn scrapbook page between 2025 and 2026 with a 3D page-flip animation
+  const handleTurnToYear = (targetYear) => {
+    if (targetYear === activeYear || pageTurn) return
+    const direction = targetYear > activeYear ? 'next' : 'prev'
+    setIsZoomOpen(false)
+    playPageRustle()
+    setPageTurn(direction)
+
+    turnTimersRef.current.forEach((id) => clearTimeout(id))
+    const swapTimer = setTimeout(() => {
+      setActiveYear(targetYear)
+      setActivePhotoIndex(0)
+      setPageSettling(true)
+    }, 310)
+
+    const endTimer = setTimeout(() => {
+      setPageTurn(null)
+      setPageSettling(false)
+    }, 660)
+
+    turnTimersRef.current = [swapTimer, endTimer]
+  }
+
   // Handle month selection
   const handleSelectMonth = (month) => {
     if (selectedMonth?.id === month.id) return
     playStickerClick()
     setSelectedMonth(month)
+    setActivePhotoIndex(0)
   }
 
-  // Handle saving new / replaced photo
-  const handleUploadPhoto = async (monthId, dataUrl, fileName) => {
-    const success = await saveMonthPhoto(monthId, dataUrl, fileName)
-    if (success) {
-      setPhotos((prev) => ({
+  // Handle sliding to another photo in the active month
+  const handleChangePhotoIndex = (nextIndex) => {
+    playStickerClick()
+    setActivePhotoIndex(nextIndex)
+  }
+
+  // Handle saving one or more new photos for a month in the active year
+  const handleUploadPhotos = async (monthId, items) => {
+    const yearAtUpload = activeYear
+    const previousCount = albums[yearAtUpload]?.[monthId]?.length || 0
+    const updatedList = await addMonthPhotos(monthId, items, yearAtUpload)
+    if (updatedList) {
+      setAlbums((prev) => ({
         ...prev,
-        [monthId]: { monthId, dataUrl, fileName, updatedAt: Date.now() }
+        [yearAtUpload]: {
+          ...(prev[yearAtUpload] || {}),
+          [monthId]: updatedList
+        }
       }))
+      // Jump to the first newly added photo
+      setActivePhotoIndex(previousCount)
       playSuccessChime()
 
       // Cute celebratory confetti
@@ -127,18 +180,37 @@ export function MemoriesSection({ onBack }) {
         colors: ['#ffcad4', '#ff85a1', '#b5e2fa', '#ffd166', '#fff1e6']
       })
 
-      showToast(`Added memory for ${selectedMonth?.name || 'this month'}! ♡`)
+      const addedCount = updatedList.length - previousCount
+      showToast(
+        addedCount > 1
+          ? `Added ${addedCount} memories for ${selectedMonth?.name || 'this month'} ${yearAtUpload}! ♡`
+          : `Added memory for ${selectedMonth?.name || 'this month'} ${yearAtUpload}! ♡`
+      )
     }
   }
 
-  // Handle deleting photo
-  const handleDeletePhoto = async (monthId) => {
-    await deleteMonthPhoto(monthId)
-    setPhotos((prev) => {
-      const copy = { ...prev }
-      delete copy[monthId]
-      return copy
+  // Handle deleting a specific photo from a month in the active year
+  const handleDeletePhoto = async (monthId, photoId) => {
+    const yearAtDelete = activeYear
+    const updatedList = await deleteMonthPhoto(monthId, photoId, yearAtDelete)
+    setAlbums((prev) => {
+      const yearMap = { ...(prev[yearAtDelete] || {}) }
+      if (updatedList.length > 0) {
+        yearMap[monthId] = updatedList
+      } else {
+        delete yearMap[monthId]
+      }
+      return {
+        ...prev,
+        [yearAtDelete]: yearMap
+      }
     })
+    setActivePhotoIndex((prevIdx) =>
+      updatedList.length > 0 ? Math.min(prevIdx, updatedList.length - 1) : 0
+    )
+    if (updatedList.length === 0) {
+      setIsZoomOpen(false)
+    }
     showToast(`Photograph removed.`)
   }
 
@@ -171,7 +243,30 @@ export function MemoriesSection({ onBack }) {
     catTimeoutRef.current = setTimeout(() => setCatBubble(null), 3200)
   }
 
-  const currentPhoto = selectedMonth ? photos[selectedMonth.id] : null
+  const yearPhotos = albums[activeYear] || {}
+  const currentPhotos = selectedMonth ? yearPhotos[selectedMonth.id] || [] : []
+  const safePhotoIndex =
+    currentPhotos.length > 0
+      ? ((activePhotoIndex % currentPhotos.length) + currentPhotos.length) % currentPhotos.length
+      : 0
+  const zoomedPhoto = isZoomOpen && currentPhotos.length > 0 ? currentPhotos[safePhotoIndex] : null
+
+  useEffect(() => {
+    if (!isZoomOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsZoomOpen(false)
+      } else if (e.key === 'ArrowLeft' && currentPhotos.length > 1) {
+        playStickerClick()
+        setActivePhotoIndex((prev) => (prev - 1 + currentPhotos.length) % currentPhotos.length)
+      } else if (e.key === 'ArrowRight' && currentPhotos.length > 1) {
+        playStickerClick()
+        setActivePhotoIndex((prev) => (prev + 1) % currentPhotos.length)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isZoomOpen, currentPhotos.length])
 
   return (
     <div
@@ -238,11 +333,15 @@ export function MemoriesSection({ onBack }) {
           {/* LEFT PAGE: Interactive Photo Frame Overlay */}
           <ScrapbookPhotoFrame
             selectedMonth={selectedMonth}
-            photoData={currentPhoto}
-            onUploadPhoto={handleUploadPhoto}
+            activeYear={activeYear}
+            photos={currentPhotos}
+            activeIndex={safePhotoIndex}
+            onChangeIndex={handleChangePhotoIndex}
+            onUploadPhotos={handleUploadPhotos}
             onDeletePhoto={handleDeletePhoto}
             onEmptyClick={handleEmptyClick}
-            onOpenZoom={() => setZoomedPhoto(currentPhoto)}
+            onOpenZoom={() => setIsZoomOpen(true)}
+            isTurning={Boolean(pageTurn) || pageSettling}
           />
 
           {/* Adorable Pusheen Cat & Cake Easter Egg Overlay */}
@@ -263,18 +362,53 @@ export function MemoriesSection({ onBack }) {
             )}
           </div>
 
+          {/* RIGHT PAGE HEADER: 2025 / 2026 Album Year Tabs */}
+          <div className="scrapbook-year-switcher" role="tablist" aria-label="Album Year">
+            {ALBUM_YEARS.map((year) => {
+              const isActive = activeYear === year
+              const yearTotalCount = Object.values(albums[year] || {}).reduce(
+                (sum, arr) => sum + (arr?.length || 0),
+                0
+              )
+              return (
+                <button
+                  key={year}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`scrapbook-year-tab ${isActive ? 'is-active' : ''}`}
+                  onClick={() => handleTurnToYear(year)}
+                  disabled={Boolean(pageTurn)}
+                  title={`Open ${year} memories album`}
+                >
+                  <span className="year-tab-label">{year}</span>
+                  {yearTotalCount > 0 && (
+                    <span className="year-tab-count" aria-label={`${yearTotalCount} photos`}>
+                      {yearTotalCount}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
           {/* RIGHT PAGE: 12 Clickable Month Animal Cards Grid */}
-          <div className="scrapbook-months-grid-layer" aria-label="12 Months of Memories">
+          <div
+            className={`scrapbook-months-grid-layer ${pageSettling ? 'is-page-settling' : ''}`}
+            aria-label={`12 Months of ${activeYear} Memories`}
+          >
             {MONTHS.map((month) => {
               const colPos = COL_POSITIONS[month.col]
               const rowPos = ROW_POSITIONS[month.row]
+              const monthPhotoCount = yearPhotos[month.id]?.length || 0
               return (
                 <ScrapbookMonthTile
-                  key={month.id}
+                  key={`${activeYear}-${month.id}`}
                   month={month}
                   isSelected={selectedMonth?.id === month.id}
                   onSelect={handleSelectMonth}
-                  hasPhoto={Boolean(photos[month.id]?.dataUrl)}
+                  hasPhoto={monthPhotoCount > 0}
+                  photoCount={monthPhotoCount}
                   position={{
                     left: colPos.left,
                     top: rowPos.top,
@@ -285,6 +419,48 @@ export function MemoriesSection({ onBack }) {
               )
             })}
           </div>
+
+          {/* Page-Turning Corner Button (Bottom-Right of Right Page) */}
+          <button
+            type="button"
+            className={`scrapbook-page-turn-corner ${
+              activeYear === 2025 ? 'turn-forward' : 'turn-backward'
+            }`}
+            onClick={() => handleTurnToYear(activeYear === 2025 ? 2026 : 2025)}
+            disabled={Boolean(pageTurn)}
+            aria-label={
+              activeYear === 2025 ? 'Turn to 2026 album page' : 'Turn back to 2025 album page'
+            }
+            title={activeYear === 2025 ? 'Turn page to 2026 ↷' : 'Turn page back to 2025 ↶'}
+          >
+            <span className="page-curl-fold" aria-hidden="true" />
+            <span className="page-turn-corner-text">
+              {activeYear === 2025 ? '2026 ↷' : '↶ 2025'}
+            </span>
+          </button>
+
+          {/* 3D Animated Turning Book Page Sheet */}
+          {pageTurn && (
+            <div className={`scrapbook-page-turn-stage direction-${pageTurn}`} aria-hidden="true">
+              <div className="scrapbook-turning-sheet">
+                <div className="turning-sheet-face turning-sheet-front">
+                  <div className="turning-sheet-texture" />
+                  <div className="turning-sheet-spine-shadow" />
+                  <span className="turning-sheet-year-stamp">
+                    {pageTurn === 'next' ? '2025' : '2026'}
+                  </span>
+                </div>
+                <div className="turning-sheet-face turning-sheet-back">
+                  <div className="turning-sheet-texture" />
+                  <div className="turning-sheet-spine-shadow" />
+                  <span className="turning-sheet-year-stamp">
+                    {pageTurn === 'next' ? '2026' : '2025'}
+                  </span>
+                </div>
+              </div>
+              <div className="turning-sheet-cast-shadow" />
+            </div>
+          )}
 
           {/* Subtle ambient floating sparkles */}
           <div className="scrapbook-ambient-sparkles" aria-hidden="true">
@@ -307,7 +483,7 @@ export function MemoriesSection({ onBack }) {
       {zoomedPhoto && (
         <div
           className="scrapbook-lightbox-backdrop"
-          onClick={() => setZoomedPhoto(null)}
+          onClick={() => setIsZoomOpen(false)}
           role="dialog"
           aria-modal="true"
         >
@@ -321,15 +497,49 @@ export function MemoriesSection({ onBack }) {
                 alt={selectedMonth?.name || 'Memory photo'}
                 className="lightbox-full-img"
               />
+              {currentPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="lightbox-slide-arrow arrow-prev"
+                    onClick={() =>
+                      handleChangePhotoIndex(
+                        (safePhotoIndex - 1 + currentPhotos.length) % currentPhotos.length
+                      )
+                    }
+                    aria-label="Previous photo"
+                    title="Previous photo"
+                  >
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="lightbox-slide-arrow arrow-next"
+                    onClick={() =>
+                      handleChangePhotoIndex((safePhotoIndex + 1) % currentPhotos.length)
+                    }
+                    aria-label="Next photo"
+                    title="Next photo"
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </>
+              )}
             </div>
             <div className="lightbox-card-footer">
               <span className="lightbox-month-title">
-                {selectedMonth?.name} {selectedMonth?.emoji} ({selectedMonth?.animal})
+                {selectedMonth?.name} {activeYear} {selectedMonth?.emoji} ({selectedMonth?.animal})
+                {currentPhotos.length > 1 && (
+                  <span className="lightbox-counter">
+                    {' '}
+                    · {safePhotoIndex + 1} / {currentPhotos.length}
+                  </span>
+                )}
               </span>
               <button
                 type="button"
                 className="lightbox-close-button"
-                onClick={() => setZoomedPhoto(null)}
+                onClick={() => setIsZoomOpen(false)}
               >
                 Close ♡
               </button>

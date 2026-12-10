@@ -2549,6 +2549,262 @@ html, body {
   letter-spacing: 0.02em;
 }
 
+/* 3b. Right Page Header: 2025 / 2026 Album Year Tabs */
+.scrapbook-year-switcher {
+  position: absolute;
+  top: 7.4%;
+  left: 67.5%;
+  transform: translateX(-50%);
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  background: rgba(255, 249, 236, 0.92);
+  border: 1.5px dashed #cfa37c;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(75, 42, 18, 0.14);
+}
+
+.scrapbook-year-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 11px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7c5236;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  line-height: 1.2;
+}
+
+.scrapbook-year-tab:hover:not(:disabled):not(.is-active) {
+  background: rgba(255, 234, 204, 0.7);
+  color: #522f18;
+  transform: translateY(-1px);
+}
+
+.scrapbook-year-tab.is-active {
+  background: linear-gradient(135deg, #ffe2b8 0%, #ffc482 100%);
+  border-color: #df9247;
+  color: #4d260b;
+  box-shadow: 0 2px 6px rgba(180, 95, 30, 0.22);
+}
+
+.scrapbook-year-tab:disabled {
+  cursor: default;
+}
+
+.year-tab-count {
+  background: rgba(255, 255, 255, 0.85);
+  color: #8c4518;
+  border-radius: 999px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 15px;
+  border: 1px solid rgba(207, 163, 124, 0.5);
+}
+
+/* 3c. Page-Turning Corner Button (Bottom-Right of Right Page) */
+.scrapbook-page-turn-corner {
+  position: absolute;
+  bottom: 11.2%;
+  right: 10.6%;
+  z-index: 33;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px 5px 13px;
+  border-radius: 14px 4px 12px 14px;
+  border: 1.5px dashed #c88852;
+  background: linear-gradient(135deg, #fffaf0 0%, #fbe2bd 100%);
+  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5c3218;
+  cursor: pointer;
+  box-shadow: -2px 4px 12px rgba(70, 35, 12, 0.2);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.scrapbook-page-turn-corner .page-curl-fold {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, rgba(215, 166, 118, 0.55) 50%, transparent 50%);
+  border-top-left-radius: 4px;
+  pointer-events: none;
+  transition: width 0.22s ease, height 0.22s ease;
+}
+
+.scrapbook-page-turn-corner:hover:not(:disabled) {
+  transform: translate(-2px, -3px) rotate(-1.5deg) scale(1.05);
+  background: linear-gradient(135deg, #ffffff 0%, #ffdfb0 100%);
+  box-shadow: -4px 7px 16px rgba(70, 35, 12, 0.28);
+}
+
+.scrapbook-page-turn-corner:hover:not(:disabled) .page-curl-fold {
+  width: 16px;
+  height: 16px;
+}
+
+.scrapbook-page-turn-corner:active:not(:disabled) {
+  transform: translate(0, 1px) scale(0.97);
+}
+
+.scrapbook-page-turn-corner:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* 3d. 3D Book Page-Turning Animation Overlay */
+.scrapbook-page-turn-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1800px;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.scrapbook-turning-sheet {
+  position: absolute;
+  top: 6.4%;
+  height: 83.2%;
+  width: 40.6%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.scrapbook-page-turn-stage.direction-next .scrapbook-turning-sheet {
+  left: 50%;
+  transform-origin: left center;
+  animation: scrapbookTurnNext 0.66s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.scrapbook-page-turn-stage.direction-prev .scrapbook-turning-sheet {
+  left: 9.4%;
+  transform-origin: right center;
+  animation: scrapbookTurnPrev 0.66s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+@keyframes scrapbookTurnNext {
+  0% {
+    transform: rotateY(0deg);
+  }
+  48% {
+    transform: rotateY(-88deg) skewY(-1.6deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes scrapbookTurnPrev {
+  0% {
+    transform: rotateY(0deg);
+  }
+  48% {
+    transform: rotateY(88deg) skewY(1.6deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+.turning-sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fcf4e1 0%, #f5e6c8 55%, #ebd5ad 100%);
+  border: 1.5px solid rgba(185, 140, 95, 0.55);
+  box-shadow: 0 12px 32px rgba(45, 24, 8, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.turning-sheet-back {
+  transform: rotateY(180deg);
+}
+
+.turning-sheet-texture {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px dashed rgba(196, 152, 108, 0.45);
+  border-radius: 8px;
+  background-image: radial-gradient(rgba(170, 125, 80, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.turning-sheet-spine-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(90, 50, 18, 0.22) 0%,
+    rgba(90, 50, 18, 0.05) 14%,
+    transparent 35%,
+    rgba(255, 250, 238, 0.3) 85%,
+    rgba(90, 50, 18, 0.1) 100%
+  );
+}
+
+.turning-sheet-year-stamp {
+  position: relative;
+  z-index: 2;
+  font-family: 'Caveat', 'Patrick Hand', cursive;
+  font-size: 56px;
+  font-weight: 700;
+  color: rgba(120, 72, 36, 0.45);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: rotate(-4deg);
+}
+
+.turning-sheet-cast-shadow {
+  position: absolute;
+  inset: 6% 9%;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(45, 22, 8, 0.28) 0%, transparent 70%);
+  animation: turnCastShadow 0.66s ease-in-out forwards;
+}
+
+@keyframes turnCastShadow {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.scrapbook-photo-frame-area.is-page-turning,
+.scrapbook-months-grid-layer.is-page-settling {
+  animation: scrapbookPageSettle 0.28s ease-out;
+}
+
+@keyframes scrapbookPageSettle {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* 4. Right Page: 12 Month Animal Cards Grid */
 .scrapbook-months-grid-layer {
   position: absolute;
@@ -2764,6 +3020,99 @@ html, body {
 
 .photo-display-container:hover .photo-display-img {
   transform: scale(1.025);
+}
+
+.photo-display-img.slide-from-right {
+  animation: photoSlideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-display-img.slide-from-left {
+  animation: photoSlideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes photoSlideFromRight {
+  0% {
+    opacity: 0.35;
+    transform: translateX(22px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes photoSlideFromLeft {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-22px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Looping Slide Arrow Buttons */
+.photo-slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(207, 163, 124, 0.9);
+  background: rgba(255, 250, 240, 0.9);
+  backdrop-filter: blur(4px);
+  color: #5c351f;
+  font-family: 'Patrick Hand', 'Nunito', sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  box-shadow: 0 3px 10px rgba(60, 30, 10, 0.22);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+}
+
+.photo-slide-arrow.arrow-prev {
+  left: 8px;
+}
+
+.photo-slide-arrow.arrow-next {
+  right: 8px;
+}
+
+.photo-slide-arrow:hover {
+  transform: translateY(-50%) scale(1.12);
+  background: #ffffff;
+  border-color: #bd7945;
+  box-shadow: 0 4px 12px rgba(60, 30, 10, 0.3);
+}
+
+.photo-slide-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.photo-counter-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(255, 252, 245, 0.94);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(210, 170, 130, 0.8);
+  border-radius: 14px;
+  padding: 3px 9px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4e3220;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  z-index: 5;
 }
 
 .photo-vignette-overlay {
@@ -2982,11 +3331,54 @@ html, body {
 }
 
 .lightbox-image-wrap {
+  position: relative;
   max-width: 100%;
   max-height: 72vh;
   overflow: hidden;
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.lightbox-slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(207, 163, 124, 0.9);
+  background: rgba(255, 250, 240, 0.92);
+  backdrop-filter: blur(4px);
+  color: #5c351f;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+  padding: 0;
+}
+
+.lightbox-slide-arrow.arrow-prev {
+  left: 12px;
+}
+
+.lightbox-slide-arrow.arrow-next {
+  right: 12px;
+}
+
+.lightbox-slide-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: #ffffff;
+}
+
+.lightbox-counter {
+  font-size: 16px;
+  color: #8a5b3e;
 }
 
 .lightbox-full-img {
