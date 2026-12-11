@@ -18,9 +18,9 @@ export function SoundtracksSection({ onBack }) {
   const [favourites, setFavourites] = useState(() => {
     try {
       const saved = localStorage.getItem('zia_music_favourites')
-      return saved ? JSON.parse(saved) : ['blue']
+      return saved ? JSON.parse(saved) : ['fuzzybrain']
     } catch {
-      return ['blue']
+      return ['fuzzybrain']
     }
   })
   const [isShuffle, setIsShuffle] = useState(false)
@@ -144,7 +144,7 @@ export function SoundtracksSection({ onBack }) {
             {/* ── Now Playing & Turntable Feature Row ── */}
             <div className="st-player-showcase-row">
               {/* Turntable Paper Platter */}
-              <div className="st-turntable-frame">
+              <div className={`st-turntable-frame ${music.playing ? 'is-playing' : ''}`}>
                 {/* Torn paper / Gingham mat behind vinyl */}
                 <div className="st-turntable-mat" aria-hidden="true" />
 
