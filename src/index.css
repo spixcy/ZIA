@@ -935,6 +935,23 @@ html, body {
   animation: toastSlideUp 0.25s ease;
 }
 
+.meadow-tap-sparkle {
+  position: fixed;
+  z-index: 25;
+  font-size: 20px;
+  color: #fff6c2;
+  text-shadow: 0 2px 8px rgba(255, 165, 195, 0.85);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: meadowTapBloom 1.1s ease-out forwards;
+}
+
+@keyframes meadowTapBloom {
+  0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+  50% { transform: translate(-50%, -85%) scale(1.25) rotate(18deg); opacity: 0.95; }
+  100% { transform: translate(-50%, -130%) scale(0.85) rotate(35deg); opacity: 0; }
+}
+
 .md-bal-1 { right: 5%; width: clamp(40px, 4.6vw, 64px); animation: mdBalloonRise 17s ease-in-out infinite; }
 .md-bal-2 { right: 13%; width: clamp(32px, 3.8vw, 50px); animation: mdBalloonRise 21s ease-in-out 4.5s infinite; }
 .md-bal-3 { right: 24%; width: clamp(36px, 4.1vw, 56px); animation: mdBalloonRise 19s ease-in-out 9s infinite; }

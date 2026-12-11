@@ -28,6 +28,7 @@ import { playSuccessChime, playCatMew, playStickerClick } from '../utils/sound'
 export function MailboxLetter({ onBack }) {
   const [catMeowing, setCatMeowing] = useState(null)
   const [isPolaroidFlipped, setIsPolaroidFlipped] = useState(false)
+  const [stickerBubble, setStickerBubble] = useState(null)
 
   // 1. Grand birthday confetti burst on entry (runs once)
   useEffect(() => {
@@ -224,8 +225,11 @@ export function MailboxLetter({ onBack }) {
             {/* Left side prop: Blue tulip bouquet */}
             <div
               className="ml-side-sticker ml-side-bouquet"
-              onClick={() => {
+              onClick={(e) => {
                 try { playStickerClick() } catch {}
+                triggerMiniBurst(e)
+                setStickerBubble('bouquet')
+                setTimeout(() => setStickerBubble((prev) => (prev === 'bouquet' ? null : prev)), 2200)
               }}
               title="A sweet birthday bouquet for you 💐"
             >
@@ -234,13 +238,19 @@ export function MailboxLetter({ onBack }) {
                 alt="Blue tulip bouquet"
                 draggable="false"
               />
+              {stickerBubble === 'bouquet' && (
+                <span className="ml-cat-speech" role="status">fresh blue tulips for Archita! 💐</span>
+              )}
             </div>
 
             {/* Right side prop: Blue roll cake with hat */}
             <div
               className="ml-side-sticker ml-side-cake"
-              onClick={() => {
+              onClick={(e) => {
                 try { playStickerClick() } catch {}
+                triggerMiniBurst(e)
+                setStickerBubble('cake')
+                setTimeout(() => setStickerBubble((prev) => (prev === 'cake' ? null : prev)), 2200)
               }}
               title="Blueberry birthday cake! 🎂"
             >
@@ -250,6 +260,9 @@ export function MailboxLetter({ onBack }) {
                 draggable="false"
               />
               <span className="ml-cake-tag" aria-hidden="true">make a wish! 🕯️</span>
+              {stickerBubble === 'cake' && (
+                <span className="ml-cat-speech" role="status">blow out the candles! 🎂✨</span>
+              )}
             </div>
 
             {/* Top-left cat: Cat in blue hoodie peeking over the letter */}

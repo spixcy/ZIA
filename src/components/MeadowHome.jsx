@@ -35,8 +35,21 @@ export function MeadowHome({ onLockScreen }) {
   const [meadowTheme, setMeadowTheme] = useState('day')
   const [poppedBalloons, setPoppedBalloons] = useState({})
   const [balloonWish, setBalloonWish] = useState(null)
+  const [meadowSparkles, setMeadowSparkles] = useState([])
   const bubbleTimerRef = useRef(null)
   const wishTimerRef = useRef(null)
+
+  const handleMeadowTap = (e) => {
+    // Only spawn on direct meadow background clicks (not on cards/buttons)
+    if (e.target !== e.currentTarget) return
+    const icons = ['✿', '✦', '♡', '❁', '✧']
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+    const icon = icons[Math.floor(Math.random() * icons.length)]
+    setMeadowSparkles((prev) => [...prev.slice(-10), { id, x: e.clientX, y: e.clientY, icon }])
+    setTimeout(() => {
+      setMeadowSparkles((prev) => prev.filter((s) => s.id !== id))
+    }, 1100)
+  }
 
   useEffect(() => {
     return () => {
@@ -86,7 +99,20 @@ export function MeadowHome({ onLockScreen }) {
   }
 
   return (
-    <div className={`meadow-viewport-container theme-${meadowTheme}`}>
+    <div
+      className={`meadow-viewport-container theme-${meadowTheme}`}
+      onClick={handleMeadowTap}
+    >
+      {meadowSparkles.map((sp) => (
+        <span
+          key={sp.id}
+          className="meadow-tap-sparkle"
+          style={{ left: `${sp.x}px`, top: `${sp.y}px` }}
+          aria-hidden="true"
+        >
+          {sp.icon}
+        </span>
+      ))}
       {activeSection !== 'soundtracks' && <VinylMiniPlayer />}
       {/* Meadow Full-Screen Background Image Layer */}
       <div className="meadow-background-canvas" aria-hidden="true" />
