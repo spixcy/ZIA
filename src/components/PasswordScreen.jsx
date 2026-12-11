@@ -175,10 +175,10 @@ export function PasswordScreen({
     setTimeout(() => setCatBounce(false), 500)
 
     const catQuotes = [
-      `Meow! Zia's special birthday place ♡`,
+      `Meow! Archita's special birthday place ♡`,
       `Psst... think of your birthday date! 🎂`,
       `*purrrr* You're the cutest! 🐾`,
-      `Only Zia can unlock this secret ♡`,
+      `Only Archita can unlock this secret ♡`,
     ]
     const chosen = catQuotes[Math.floor(Math.random() * catQuotes.length)]
     setCatBubble(chosen)

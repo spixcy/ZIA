@@ -27,6 +27,7 @@ import { playSuccessChime, playCatMew, playStickerClick } from '../utils/sound'
  */
 export function MailboxLetter({ onBack }) {
   const [catMeowing, setCatMeowing] = useState(null)
+  const [isPolaroidFlipped, setIsPolaroidFlipped] = useState(false)
 
   // 1. Grand birthday confetti burst on entry (runs once)
   useEffect(() => {
@@ -388,16 +389,37 @@ export function MailboxLetter({ onBack }) {
               <span className="ml-washi-tape washi-bl" aria-hidden="true" />
               <span className="ml-washi-tape washi-br" aria-hidden="true" />
 
-              {/* The Photo Display Area (Hardcoded Favourite Memory) */}
-              <div className="ml-polaroid-photo-area">
-                <div className="ml-uploaded-photo-wrap">
-                  <img
-                    src="/assets/our-favourite-memory.jpg"
-                    alt="Our Favourite Memory"
-                    className="ml-uploaded-photo"
-                    draggable="false"
-                  />
+              {/* The Photo Display Area (Hardcoded Favourite Memory with 3D Flip) */}
+              <div className={`ml-polaroid-photo-area ${isPolaroidFlipped ? 'is-flipped' : ''}`}>
+                <div className="ml-polaroid-flipper">
+                  <div className="ml-polaroid-face ml-polaroid-front">
+                    <img
+                      src="/assets/our-favourite-memory.jpg"
+                      alt="Our Favourite Memory"
+                      className="ml-uploaded-photo"
+                      draggable="false"
+                    />
+                  </div>
+                  <div className="ml-polaroid-face ml-polaroid-back">
+                    <span className="ml-back-heart" aria-hidden="true">💙</span>
+                    <p className="ml-back-note">
+                      P.S. Every single day with you is my favourite memory.
+                      <br />
+                      Happy Birthday, dear Archita! ♡
+                    </p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  className="ml-polaroid-flip-btn"
+                  onClick={() => {
+                    try { playStickerClick() } catch {}
+                    setIsPolaroidFlipped((prev) => !prev)
+                  }}
+                  title={isPolaroidFlipped ? 'Flip back to photo' : 'Read secret note on back'}
+                >
+                  {isPolaroidFlipped ? '↻ photo' : '↻ note'}
+                </button>
               </div>
 
               {/* Handwritten Photo Caption */}

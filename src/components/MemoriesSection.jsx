@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import confetti from 'canvas-confetti'
 import { ScrapbookMonthTile } from './ScrapbookMonthTile'
 import { ScrapbookPhotoFrame } from './ScrapbookPhotoFrame'
 import {
@@ -158,11 +159,17 @@ export function MemoriesSection({ onBack }) {
     }
   }
 
-  // Easter egg: click Pusheen birthday cat
+  // Easter egg: click Pusheen birthday cat & cake
   const handleCatClick = () => {
     playCatMew()
+    confetti({
+      particleCount: 28,
+      spread: 55,
+      origin: { x: 0.24, y: 0.68 },
+      colors: ['#ffcad4', '#ffd166', '#b5e2fa', '#fff1e6']
+    })
     const phrases = [
-      'Make a wish, Zia! 🎂✨',
+      'Make a wish, Archita! 🎂✨',
       'The sweetest memories with you ♡',
       'Best birthday ever! 🐾',
       'Yummy birthday cake! 🍰'

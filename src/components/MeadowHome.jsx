@@ -1,10 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
+import confetti from 'canvas-confetti'
 import { TiltCard } from './TiltCard'
 import { MemoriesSection } from './MemoriesSection'
 import { SoundtracksSection } from './SoundtracksSection'
 import { MailboxSection } from './MailboxSection'
 import { VinylMiniPlayer } from './VinylMiniPlayer'
-import { playStickerClick } from '../utils/sound'
+import { playStickerClick, playSuccessChime } from '../utils/sound'
+
+const BALLOON_WISHES = [
+  'make a wish! ✨',
+  "you're so loved! ♡",
+  'happy birthday, Archita! 🎈',
+  'sweetest day ever! 🌸'
+]
+
+const MEADOW_THEMES = ['day', 'sunset', 'night']
 
 const PUPPY_QUOTES = {
   brown: [
@@ -22,13 +32,49 @@ const PUPPY_QUOTES = {
 export function MeadowHome({ onLockScreen }) {
   const [activeSection, setActiveSection] = useState(null)
   const [puppyBubble, setPuppyBubble] = useState(null)
+  const [meadowTheme, setMeadowTheme] = useState('day')
+  const [poppedBalloons, setPoppedBalloons] = useState({})
+  const [balloonWish, setBalloonWish] = useState(null)
   const bubbleTimerRef = useRef(null)
+  const wishTimerRef = useRef(null)
 
   useEffect(() => {
     return () => {
       if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current)
+      if (wishTimerRef.current) clearTimeout(wishTimerRef.current)
     }
   }, [])
+
+  const cycleMeadowTheme = () => {
+    try { playStickerClick() } catch {}
+    setMeadowTheme((prev) => MEADOW_THEMES[(MEADOW_THEMES.indexOf(prev) + 1) % MEADOW_THEMES.length])
+  }
+
+  const handleBalloonPop = (id, e) => {
+    if (poppedBalloons[id]) return
+    try { playSuccessChime() } catch {}
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = (rect.left + rect.width / 2) / window.innerWidth
+    const y = (rect.top + rect.height / 2) / window.innerHeight
+    confetti({
+      particleCount: 28,
+      spread: 55,
+      origin: { x, y },
+      colors: ['#f7a8b8', '#a8dec9', '#ffe19c', '#b4d9fa', '#ffffff']
+    })
+    const text = BALLOON_WISHES[Math.floor(Math.random() * BALLOON_WISHES.length)]
+    setBalloonWish({ text, x: rect.left + rect.width / 2, y: rect.top })
+    setPoppedBalloons((prev) => ({ ...prev, [id]: true }))
+    if (wishTimerRef.current) clearTimeout(wishTimerRef.current)
+    wishTimerRef.current = setTimeout(() => setBalloonWish(null), 1800)
+    setTimeout(() => {
+      setPoppedBalloons((prev) => {
+        const next = { ...prev }
+        delete next[id]
+        return next
+      })
+    }, 2400)
+  }
 
   const handlePuppyClick = (id) => {
     try { playStickerClick() } catch {}
@@ -40,10 +86,11 @@ export function MeadowHome({ onLockScreen }) {
   }
 
   return (
-    <div className="meadow-viewport-container">
+    <div className={`meadow-viewport-container theme-${meadowTheme}`}>
       {activeSection !== 'soundtracks' && <VinylMiniPlayer />}
       {/* Meadow Full-Screen Background Image Layer */}
       <div className="meadow-background-canvas" aria-hidden="true" />
+      <div className="meadow-atmosphere-tint" aria-hidden="true" />
 
       {/* Ambient meadow sunlight glints */}
       <div className="meadow-ambient-glints" aria-hidden="true">
@@ -58,39 +105,41 @@ export function MeadowHome({ onLockScreen }) {
         <div className="meadow-sunbeam beam-1" />
         <div className="meadow-sunbeam beam-2" />
 
-        {/* Rising pastel balloons on the right meadow sky */}
-        <div className="md-balloon md-bal-1">
-          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
-            <path d="M30 62 Q25 82 32 95 Q36 102 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
-            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="2" />
-            <path d="M27 58 L33 58 L30 63 Z" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
-            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
-          </svg>
-        </div>
-        <div className="md-balloon md-bal-2">
-          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
-            <path d="M30 62 Q35 80 28 94 Q24 101 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
-            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#a8dec9" stroke="#8a5a44" strokeWidth="2" />
-            <path d="M27 58 L33 58 L30 63 Z" fill="#a8dec9" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
-            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
-          </svg>
-        </div>
-        <div className="md-balloon md-bal-3">
-          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
-            <path d="M30 62 Q24 80 31 94 Q36 101 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
-            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#ffe19c" stroke="#8a5a44" strokeWidth="2" />
-            <path d="M27 58 L33 58 L30 63 Z" fill="#ffe19c" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
-            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.6)" />
-          </svg>
-        </div>
-        <div className="md-balloon md-bal-4">
-          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
-            <path d="M30 62 Q34 82 28 96 Q25 102 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
-            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="2" />
-            <path d="M27 58 L33 58 L30 63 Z" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
-            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
-          </svg>
-        </div>
+        {/* Rising clickable pastel balloons on the right meadow sky */}
+        {[
+          { id: 'b1', cls: 'md-bal-1', fill: '#f7a8b8', path: 'M30 62 Q25 82 32 95 Q36 102 29 109' },
+          { id: 'b2', cls: 'md-bal-2', fill: '#a8dec9', path: 'M30 62 Q35 80 28 94 Q24 101 31 109' },
+          { id: 'b3', cls: 'md-bal-3', fill: '#ffe19c', path: 'M30 62 Q24 80 31 94 Q36 101 29 109' },
+          { id: 'b4', cls: 'md-bal-4', fill: '#b4d9fa', path: 'M30 62 Q34 82 28 96 Q25 102 31 109' }
+        ].map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            className={`md-balloon ${b.cls} ${poppedBalloons[b.id] ? 'is-popped' : ''}`}
+            onClick={(e) => handleBalloonPop(b.id, e)}
+            aria-label="Pop birthday balloon"
+            title="Click to pop! 🎈"
+          >
+            <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+              <path d={b.path} fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+              <ellipse cx="30" cy="31" rx="22" ry="27" fill={b.fill} stroke="#8a5a44" strokeWidth="2" />
+              <path d="M27 58 L33 58 L30 63 Z" fill={b.fill} stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+              <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.58)" />
+            </svg>
+          </button>
+        ))}
+
+        {/* Night mode fireflies */}
+        {meadowTheme === 'night' && (
+          <div className="meadow-fireflies" aria-hidden="true">
+            <span className="md-firefly ff-1" />
+            <span className="md-firefly ff-2" />
+            <span className="md-firefly ff-3" />
+            <span className="md-firefly ff-4" />
+            <span className="md-firefly ff-5" />
+            <span className="md-firefly ff-6" />
+          </div>
+        )}
 
         {/* Drifting tea leaves, green leaves & autumn leaves */}
         <div className="md-leaf md-lf-1">
@@ -272,17 +321,39 @@ export function MeadowHome({ onLockScreen }) {
         </TiltCard>
       </nav>
 
-      {/* Floating Back to Password / Relock control (discreet, bottom-left) */}
-      {onLockScreen && (
+      {balloonWish && (
+        <div
+          className="meadow-balloon-wish"
+          style={{ left: `${balloonWish.x}px`, top: `${balloonWish.y}px` }}
+          role="status"
+        >
+          {balloonWish.text}
+        </div>
+      )}
+
+      {/* Floating Bottom-Left Controls: Lock + Day/Sunset/Night */}
+      <div className="meadow-bottom-controls">
+        {onLockScreen && (
+          <button
+            type="button"
+            onClick={onLockScreen}
+            className="discreet-lock-btn"
+            title="Return to Password Screen"
+          >
+            <span>🔒 Lock</span>
+          </button>
+        )}
         <button
           type="button"
-          onClick={onLockScreen}
-          className="discreet-lock-btn"
-          title="Return to Password Screen"
+          onClick={cycleMeadowTheme}
+          className="discreet-lock-btn meadow-theme-btn"
+          title="Switch meadow atmosphere"
         >
-          <span>🔒 Lock</span>
+          <span>
+            {meadowTheme === 'day' ? '☀️ Day' : meadowTheme === 'sunset' ? '🌅 Sunset' : '🌙 Night'}
+          </span>
         </button>
-      )}
+      </div>
 
       {/* Active Section Modals */}
       {activeSection === 'memories' && (
