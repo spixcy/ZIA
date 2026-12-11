@@ -1898,6 +1898,22 @@ html, body {
   justify-content: center;
 }
 
+.st-turntable-frame.is-playing::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 34px;
+  background: radial-gradient(circle, rgba(130, 175, 255, 0.34) 0%, rgba(255, 190, 215, 0.2) 50%, transparent 74%);
+  filter: blur(12px);
+  pointer-events: none;
+  animation: turntableAura 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes turntableAura {
+  0% { transform: scale(0.96); opacity: 0.65; }
+  100% { transform: scale(1.06); opacity: 1; }
+}
+
 /* Torn paper & Gingham mat behind vinyl */
 .st-turntable-mat {
   position: absolute;
