@@ -862,60 +862,36 @@ html, body {
   100% { transform: translateY(-122vh) translateX(-8px) rotate(4deg); opacity: 0; }
 }
 
-.md-butterfly {
+.md-leaf {
   position: absolute;
-  width: clamp(30px, 3.6vw, 48px);
-  will-change: transform;
-  filter: drop-shadow(0 6px 10px rgba(30, 55, 20, 0.25));
+  top: -8%;
+  width: clamp(22px, 2.5vw, 34px);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 6px rgba(45, 65, 25, 0.2));
+  animation: mdLeafDrift 15s ease-in-out infinite;
 }
 
-.md-butterfly img {
+.md-leaf-svg {
   width: 100%;
   height: auto;
   display: block;
-  animation: sbButterflyFlap 0.38s ease-in-out infinite alternate;
 }
 
-.md-bf-1 {
-  top: 24%;
-  right: 18%;
-  animation: mdButterflyFlightA 14s ease-in-out infinite;
-}
+.md-lf-1 { left: 40%; animation-delay: 0s; animation-duration: 14s; }
+.md-lf-2 { left: 54%; animation-delay: 3.2s; animation-duration: 16s; width: clamp(18px, 2vw, 28px); }
+.md-lf-3 { left: 66%; animation-delay: 1.5s; animation-duration: 17s; }
+.md-lf-4 { left: 76%; animation-delay: 5.5s; animation-duration: 15s; width: clamp(20px, 2.2vw, 30px); }
+.md-lf-5 { left: 86%; animation-delay: 2.4s; animation-duration: 18s; }
+.md-lf-6 { left: 92%; animation-delay: 7s; animation-duration: 16s; width: clamp(20px, 2.3vw, 30px); }
 
-.md-bf-2 {
-  top: 56%;
-  right: 9%;
-  width: clamp(26px, 3vw, 40px);
-  animation: mdButterflyFlightB 17s ease-in-out 2s infinite;
-}
-
-.md-bf-2 img {
-  filter: hue-rotate(115deg) saturate(1.15);
-}
-
-.md-bf-3 {
-  top: 18%;
-  left: 44%;
-  width: clamp(24px, 2.8vw, 36px);
-  animation: mdButterflyFlightA 19s ease-in-out 6s infinite reverse;
-}
-
-.md-bf-3 img {
-  filter: hue-rotate(250deg) saturate(1.1);
-}
-
-@keyframes mdButterflyFlightA {
-  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
-  25% { transform: translate(45px, -32px) rotate(12deg); }
-  50% { transform: translate(85px, 12px) rotate(-6deg); }
-  75% { transform: translate(32px, 28px) rotate(10deg); }
-}
-
-@keyframes mdButterflyFlightB {
-  0%, 100% { transform: translate(0, 0) rotate(10deg); }
-  25% { transform: translate(-50px, -28px) rotate(-12deg); }
-  50% { transform: translate(-80px, 16px) rotate(8deg); }
-  75% { transform: translate(-24px, 34px) rotate(-10deg); }
+@keyframes mdLeafDrift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.92; }
+  35% { transform: translateY(36vh) translateX(35px) rotate(110deg); }
+  70% { transform: translateY(72vh) translateX(-25px) rotate(240deg); opacity: 0.85; }
+  92% { opacity: 0.7; }
+  100% { transform: translateY(112vh) translateX(18px) rotate(360deg); opacity: 0; }
 }
 
 .md-petal {
@@ -964,6 +940,49 @@ html, body {
 @keyframes mdMoteDrift {
   0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.35; }
   50% { transform: translate(22px, -26px) scale(1.4); opacity: 0.95; }
+}
+
+.meadow-puppy-hotspot {
+  position: absolute;
+  z-index: 6;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+}
+
+.meadow-puppy-hotspot.puppy-brown {
+  left: 46%;
+  top: 34%;
+  width: 17%;
+  height: 25%;
+}
+
+.meadow-puppy-hotspot.puppy-blue {
+  left: 63%;
+  top: 40%;
+  width: 19%;
+  height: 29%;
+}
+
+.meadow-puppy-bubble {
+  position: absolute;
+  bottom: 102%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 252, 245, 0.96);
+  border: 1.5px solid #cfa37c;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-family: 'Patrick Hand', 'Nunito', cursive, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5c351f;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(50, 30, 10, 0.18);
+  pointer-events: none;
+  animation: bubblePop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* =========================================================
@@ -3338,6 +3357,12 @@ html, body {
   border-color: #bd7945;
 }
 
+.photo-action-btn.btn-slideshow.is-playing {
+  background: #fff0d6;
+  border-color: #e08d42;
+  color: #7c3b0e;
+}
+
 /* 6. Easter Egg: Pusheen Cat & Cake Overlay */
 .scrapbook-cat-cake-overlay {
   position: absolute;
@@ -3483,53 +3508,35 @@ html, body {
   100% { transform: translateY(-120vh) translateX(-6px) rotate(-3deg); opacity: 0; }
 }
 
-.sb-corner-butterfly {
+.sb-corner-leaf {
   position: absolute;
-  width: clamp(26px, 3.2vw, 42px);
+  width: clamp(22px, 2.5vw, 34px);
   will-change: transform;
-  filter: drop-shadow(0 4px 8px rgba(40, 60, 100, 0.22));
+  filter: drop-shadow(0 4px 6px rgba(55, 45, 20, 0.2));
 }
 
-.sb-corner-butterfly img {
-  width: 100%;
-  height: auto;
-  display: block;
-  animation: sbButterflyFlap 0.42s ease-in-out infinite alternate;
-}
-
-.sb-bf-1 {
-  top: 15%;
+.sb-lf-1 {
+  top: 16%;
   left: 2.2%;
-  animation: sbButterflyGlideLeft 9s ease-in-out infinite;
+  animation: sbLeafFloatLeft 10s ease-in-out infinite;
 }
 
-.sb-bf-2 {
-  bottom: 18%;
+.sb-lf-2 {
+  bottom: 20%;
   right: 2.4%;
-  animation: sbButterflyGlideRight 11s ease-in-out 1.5s infinite;
+  animation: sbLeafFloatRight 12s ease-in-out 1.5s infinite;
 }
 
-.sb-bf-2 img {
-  filter: hue-rotate(115deg) saturate(1.1);
+@keyframes sbLeafFloatLeft {
+  0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+  35% { transform: translate(16px, 18px) rotate(22deg); }
+  70% { transform: translate(-8px, 32px) rotate(-8deg); }
 }
 
-@keyframes sbButterflyFlap {
-  0% { transform: scaleX(1) scaleY(1); }
-  100% { transform: scaleX(0.62) scaleY(1.06); }
-}
-
-@keyframes sbButterflyGlideLeft {
-  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
-  25% { transform: translate(18px, -16px) rotate(8deg); }
-  50% { transform: translate(8px, -30px) rotate(-6deg); }
-  75% { transform: translate(-10px, -12px) rotate(6deg); }
-}
-
-@keyframes sbButterflyGlideRight {
-  0%, 100% { transform: translate(0, 0) rotate(12deg); }
-  25% { transform: translate(-18px, -18px) rotate(-8deg); }
-  50% { transform: translate(-6px, -32px) rotate(10deg); }
-  75% { transform: translate(12px, -14px) rotate(-6deg); }
+@keyframes sbLeafFloatRight {
+  0%, 100% { transform: translate(0, 0) rotate(14deg); }
+  35% { transform: translate(-18px, 16px) rotate(-24deg); }
+  70% { transform: translate(10px, 30px) rotate(12deg); }
 }
 
 .sb-corner-prop {

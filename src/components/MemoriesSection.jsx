@@ -436,12 +436,17 @@ export function MemoriesSection({ onBack }) {
               </svg>
             </div>
 
-            {/* Corner flying butterflies */}
-            <div className="sb-corner-butterfly sb-bf-1">
-              <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+            {/* Corner drifting tea & autumn leaves */}
+            <div className="sb-corner-leaf sb-lf-1">
+              <svg viewBox="0 0 40 40" className="md-leaf-svg">
+                <path d="M8 32 C10 16, 20 8, 34 6 C32 20, 24 30, 8 32 Z" fill="#77b863" stroke="#3f6e31" strokeWidth="1.6" />
+                <path d="M8 32 Q20 20 33 7" fill="none" stroke="#3f6e31" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
             </div>
-            <div className="sb-corner-butterfly sb-bf-2">
-              <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+            <div className="sb-corner-leaf sb-lf-2">
+              <svg viewBox="0 0 40 40" className="md-leaf-svg">
+                <path d="M20 4 L23 13 L32 10 L26 19 L34 24 L24 26 L25 34 L20 29 L15 34 L16 26 L6 24 L14 19 L8 10 L17 13 Z" fill="#e88d4f" stroke="#8a4419" strokeWidth="1.5" strokeLinejoin="round" />
+              </svg>
             </div>
 
             {/* Corner floating stars & hearts */}

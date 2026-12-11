@@ -16,15 +16,26 @@ export function ScrapbookPhotoFrame({
   isTurning = false
 }) {
   const [isHovered, setIsHovered] = useState(false)
+  const [isSlideshow, setIsSlideshow] = useState(false)
   const [slideDir, setSlideDir] = useState(null) // 'next' | 'prev' | null
 
   useEffect(() => {
     setSlideDir(null)
+    setIsSlideshow(false)
   }, [selectedMonth?.id, activeYear])
 
   const totalPhotos = photos.length
   const safeIndex = totalPhotos > 0 ? ((activeIndex % totalPhotos) + totalPhotos) % totalPhotos : 0
   const currentPhoto = totalPhotos > 0 ? photos[safeIndex] : null
+
+  useEffect(() => {
+    if (!isSlideshow || totalPhotos <= 1) return
+    const timer = setInterval(() => {
+      setSlideDir('next')
+      onChangeIndex?.((safeIndex + 1) % totalPhotos)
+    }, 3400)
+    return () => clearInterval(timer)
+  }, [isSlideshow, safeIndex, totalPhotos, onChangeIndex])
 
   const handlePrev = (e) => {
     e.stopPropagation()
@@ -143,11 +154,21 @@ export function ScrapbookPhotoFrame({
             <span className="month-tag-icon">{selectedMonth?.emoji}</span>
           </div>
 
-          {/* View button revealed on hover */}
+          {/* View & Slideshow buttons revealed on hover */}
           <div
-            className={`photo-hover-actions ${isHovered ? 'visible' : ''}`}
+            className={`photo-hover-actions ${isHovered || isSlideshow ? 'visible' : ''}`}
             onClick={(e) => e.stopPropagation()}
           >
+            {totalPhotos > 1 && (
+              <button
+                type="button"
+                className={`photo-action-btn btn-slideshow ${isSlideshow ? 'is-playing' : ''}`}
+                onClick={() => setIsSlideshow((prev) => !prev)}
+                title={isSlideshow ? 'Pause slideshow' : 'Auto-play slideshow'}
+              >
+                <span>{isSlideshow ? '⏸ Pause' : '▶ Slideshow'}</span>
+              </button>
+            )}
             <button
               type="button"
               className="photo-action-btn btn-zoom"

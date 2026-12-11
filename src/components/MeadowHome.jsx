@@ -1,12 +1,43 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { TiltCard } from './TiltCard'
 import { MemoriesSection } from './MemoriesSection'
 import { SoundtracksSection } from './SoundtracksSection'
 import { MailboxSection } from './MailboxSection'
 import { VinylMiniPlayer } from './VinylMiniPlayer'
+import { playStickerClick } from '../utils/sound'
+
+const PUPPY_QUOTES = {
+  brown: [
+    'sunshine nap time! 🐾',
+    'happy birthday, Archita! 🎂',
+    'the grass is so warm & cozy ♡'
+  ],
+  blue: [
+    'want a slice of watermelon? 🍉',
+    'best birthday picnic ever! ✨',
+    '*happy tail wags* 🐶'
+  ]
+}
 
 export function MeadowHome({ onLockScreen }) {
   const [activeSection, setActiveSection] = useState(null)
+  const [puppyBubble, setPuppyBubble] = useState(null)
+  const bubbleTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current)
+    }
+  }, [])
+
+  const handlePuppyClick = (id) => {
+    try { playStickerClick() } catch {}
+    const quotes = PUPPY_QUOTES[id] || PUPPY_QUOTES.brown
+    const text = quotes[Math.floor(Math.random() * quotes.length)]
+    setPuppyBubble({ id, text })
+    if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current)
+    bubbleTimerRef.current = setTimeout(() => setPuppyBubble(null), 2600)
+  }
 
   return (
     <div className="meadow-viewport-container">
@@ -61,15 +92,40 @@ export function MeadowHome({ onLockScreen }) {
           </svg>
         </div>
 
-        {/* Fluttering butterflies over the meadow */}
-        <div className="md-butterfly md-bf-1">
-          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        {/* Drifting tea leaves, green leaves & autumn leaves */}
+        <div className="md-leaf md-lf-1">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M8 32 C10 16, 20 8, 34 6 C32 20, 24 30, 8 32 Z" fill="#6fb35b" stroke="#3c6e31" strokeWidth="1.6" />
+            <path d="M8 32 Q20 20 33 7" fill="none" stroke="#3c6e31" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
         </div>
-        <div className="md-butterfly md-bf-2">
-          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        <div className="md-leaf md-lf-2">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M7 31 C11 14, 22 7, 35 8 C31 22, 22 30, 7 31 Z" fill="#88c96c" stroke="#457838" strokeWidth="1.5" />
+            <path d="M7 31 Q21 19 34 9" fill="none" stroke="#457838" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
         </div>
-        <div className="md-butterfly md-bf-3">
-          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        <div className="md-leaf md-lf-3">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M20 4 L23 13 L32 10 L26 19 L34 24 L24 26 L25 34 L20 29 L15 34 L16 26 L6 24 L14 19 L8 10 L17 13 Z" fill="#e88d4f" stroke="#8a4419" strokeWidth="1.5" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div className="md-leaf md-lf-4">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M9 32 C10 17, 21 9, 33 7 C31 21, 23 30, 9 32 Z" fill="#e0a94c" stroke="#825717" strokeWidth="1.5" />
+            <path d="M9 32 Q20 20 32 8" fill="none" stroke="#825717" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </div>
+        <div className="md-leaf md-lf-5">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M8 31 C11 15, 22 8, 34 7 C31 21, 23 29, 8 31 Z" fill="#5aa14b" stroke="#33612a" strokeWidth="1.5" />
+            <path d="M8 31 Q20 19 33 8" fill="none" stroke="#33612a" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </div>
+        <div className="md-leaf md-lf-6">
+          <svg viewBox="0 0 40 40" className="md-leaf-svg">
+            <path d="M20 5 L23 14 L31 11 L26 19 L33 24 L23 26 L24 33 L20 28 L16 33 L17 26 L7 24 L14 19 L9 11 L17 14 Z" fill="#d96b43" stroke="#7d3219" strokeWidth="1.5" strokeLinejoin="round" />
+          </svg>
         </div>
 
         {/* Drifting daisy petals & golden pollen motes */}
@@ -85,6 +141,30 @@ export function MeadowHome({ onLockScreen }) {
         <span className="md-mote md-mt-5" />
         <span className="md-mote md-mt-6" />
       </div>
+
+      {/* Interactive Puppies Easter Egg Hotspots */}
+      <button
+        type="button"
+        className="meadow-puppy-hotspot puppy-brown"
+        onClick={() => handlePuppyClick('brown')}
+        aria-label="Say hi to brown puppy"
+        title="Click me! 🐾"
+      >
+        {puppyBubble?.id === 'brown' && (
+          <span className="meadow-puppy-bubble" role="status">{puppyBubble.text}</span>
+        )}
+      </button>
+      <button
+        type="button"
+        className="meadow-puppy-hotspot puppy-blue"
+        onClick={() => handlePuppyClick('blue')}
+        aria-label="Say hi to watermelon puppy"
+        title="Click me! 🍉"
+      >
+        {puppyBubble?.id === 'blue' && (
+          <span className="meadow-puppy-bubble" role="status">{puppyBubble.text}</span>
+        )}
+      </button>
 
       {/* Main Left-Aligned Navigation Cards Column */}
       <nav className="meadow-cards-column" aria-label="Meadow Navigation">
