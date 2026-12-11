@@ -582,32 +582,6 @@ html, body {
   box-shadow: 0 1px 0 var(--color-brown-outline);
 }
 
-.test-btn {
-  background-color: #f0f7ff;
-  color: #3d5a80;
-  border-color: #3d5a80;
-  box-shadow: 0 3px 0 #3d5a80;
-}
-
-.test-btn:hover {
-  background-color: #e2f0fe;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #3d5a80;
-}
-
-.sound-btn {
-  background-color: #f8fbf5;
-  color: #436d4e;
-  border-color: #436d4e;
-  box-shadow: 0 3px 0 #436d4e;
-}
-
-.sound-btn:hover {
-  background-color: #eef6ea;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #436d4e;
-}
-
 .hint-card {
   background: rgba(255, 255, 255, 0.95);
   border: 2.5px solid var(--color-brown-outline);
@@ -635,6 +609,31 @@ html, body {
   border-radius: 6px;
   font-weight: 700;
   color: #c94663;
+}
+
+.corner-hint-container {
+  position: fixed;
+  bottom: 18px;
+  right: 22px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.corner-hint-btn {
+  opacity: 0.88;
+  font-size: 12px;
+  padding: 6px 13px;
+}
+
+.corner-hint-btn:hover {
+  opacity: 1;
+}
+
+.corner-hint-card {
+  max-width: 240px;
 }
 
 @keyframes fadeIn {
@@ -803,6 +802,168 @@ html, body {
 @keyframes glintPulse {
   0% { transform: scale(0.85) rotate(0deg); opacity: 0.45; }
   100% { transform: scale(1.2) rotate(15deg); opacity: 0.95; }
+}
+
+/* Dreamy Meadow Animations: Sunbeams, Balloons, Butterflies, Petals & Pollen */
+.meadow-magic-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.meadow-sunbeam {
+  position: absolute;
+  top: -15%;
+  width: 28vw;
+  height: 135vh;
+  background: linear-gradient(180deg, rgba(255, 250, 205, 0.22) 0%, rgba(255, 248, 190, 0.06) 55%, transparent 100%);
+  transform-origin: top center;
+  filter: blur(18px);
+}
+
+.meadow-sunbeam.beam-1 {
+  left: 34%;
+  transform: rotate(-22deg);
+  animation: beamSway 9s ease-in-out infinite alternate;
+}
+
+.meadow-sunbeam.beam-2 {
+  left: 58%;
+  width: 22vw;
+  transform: rotate(-18deg);
+  animation: beamSway 12s ease-in-out 2s infinite alternate-reverse;
+}
+
+@keyframes beamSway {
+  0% { opacity: 0.55; transform: rotate(-24deg) translateX(-10px); }
+  100% { opacity: 0.95; transform: rotate(-17deg) translateX(18px); }
+}
+
+.md-balloon {
+  position: absolute;
+  bottom: -18%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 14px rgba(45, 70, 25, 0.2));
+}
+
+.md-bal-1 { right: 5%; width: clamp(40px, 4.6vw, 64px); animation: mdBalloonRise 17s ease-in-out infinite; }
+.md-bal-2 { right: 13%; width: clamp(32px, 3.8vw, 50px); animation: mdBalloonRise 21s ease-in-out 4.5s infinite; }
+.md-bal-3 { right: 24%; width: clamp(36px, 4.1vw, 56px); animation: mdBalloonRise 19s ease-in-out 9s infinite; }
+.md-bal-4 { right: 36%; width: clamp(30px, 3.4vw, 46px); animation: mdBalloonRise 23s ease-in-out 13s infinite; }
+
+@keyframes mdBalloonRise {
+  0% { transform: translateY(0) translateX(0) rotate(-5deg); opacity: 0; }
+  10% { opacity: 0.92; }
+  35% { transform: translateY(-42vh) translateX(-18px) rotate(6deg); }
+  70% { transform: translateY(-82vh) translateX(14px) rotate(-4deg); }
+  92% { opacity: 0.88; }
+  100% { transform: translateY(-122vh) translateX(-8px) rotate(4deg); opacity: 0; }
+}
+
+.md-butterfly {
+  position: absolute;
+  width: clamp(30px, 3.6vw, 48px);
+  will-change: transform;
+  filter: drop-shadow(0 6px 10px rgba(30, 55, 20, 0.25));
+}
+
+.md-butterfly img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: sbButterflyFlap 0.38s ease-in-out infinite alternate;
+}
+
+.md-bf-1 {
+  top: 24%;
+  right: 18%;
+  animation: mdButterflyFlightA 14s ease-in-out infinite;
+}
+
+.md-bf-2 {
+  top: 56%;
+  right: 9%;
+  width: clamp(26px, 3vw, 40px);
+  animation: mdButterflyFlightB 17s ease-in-out 2s infinite;
+}
+
+.md-bf-2 img {
+  filter: hue-rotate(115deg) saturate(1.15);
+}
+
+.md-bf-3 {
+  top: 18%;
+  left: 44%;
+  width: clamp(24px, 2.8vw, 36px);
+  animation: mdButterflyFlightA 19s ease-in-out 6s infinite reverse;
+}
+
+.md-bf-3 img {
+  filter: hue-rotate(250deg) saturate(1.1);
+}
+
+@keyframes mdButterflyFlightA {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(45px, -32px) rotate(12deg); }
+  50% { transform: translate(85px, 12px) rotate(-6deg); }
+  75% { transform: translate(32px, 28px) rotate(10deg); }
+}
+
+@keyframes mdButterflyFlightB {
+  0%, 100% { transform: translate(0, 0) rotate(10deg); }
+  25% { transform: translate(-50px, -28px) rotate(-12deg); }
+  50% { transform: translate(-80px, 16px) rotate(8deg); }
+  75% { transform: translate(-24px, 34px) rotate(-10deg); }
+}
+
+.md-petal {
+  position: absolute;
+  top: -6%;
+  width: 12px;
+  height: 8px;
+  border-radius: 70% 30% 70% 30%;
+  background: radial-gradient(circle at 35% 35%, #fffafc 0%, #ffc2d4 100%);
+  opacity: 0;
+  box-shadow: 0 2px 5px rgba(255, 160, 190, 0.35);
+  animation: mdPetalFall 13s linear infinite;
+}
+
+.md-pt-1 { left: 42%; animation-delay: 0s; animation-duration: 12s; }
+.md-pt-2 { left: 56%; animation-delay: 2.5s; animation-duration: 14s; background: #fff7cc; }
+.md-pt-3 { left: 68%; animation-delay: 5s; animation-duration: 11s; }
+.md-pt-4 { left: 80%; animation-delay: 1.4s; animation-duration: 15s; background: #fff7cc; }
+.md-pt-5 { left: 90%; animation-delay: 7.2s; animation-duration: 13s; }
+
+@keyframes mdPetalFall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  50% { transform: translateY(52vh) translateX(48px) rotate(200deg); opacity: 0.8; }
+  88% { opacity: 0.65; }
+  100% { transform: translateY(108vh) translateX(-20px) rotate(390deg); opacity: 0; }
+}
+
+.md-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0%, rgba(255, 240, 150, 0) 75%);
+  box-shadow: 0 0 8px rgba(255, 245, 170, 0.85);
+  animation: mdMoteDrift 8s ease-in-out infinite;
+}
+
+.md-mt-1 { top: 32%; left: 48%; animation-delay: 0s; }
+.md-mt-2 { top: 48%; left: 62%; animation-delay: 1.5s; }
+.md-mt-3 { top: 64%; left: 74%; animation-delay: 3s; }
+.md-mt-4 { top: 28%; left: 78%; animation-delay: 4.2s; }
+.md-mt-5 { top: 72%; left: 52%; animation-delay: 2.1s; }
+.md-mt-6 { top: 40%; left: 88%; animation-delay: 5.4s; }
+
+@keyframes mdMoteDrift {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.35; }
+  50% { transform: translate(22px, -26px) scale(1.4); opacity: 0.95; }
 }
 
 /* =========================================================
@@ -2928,15 +3089,9 @@ html, body {
   outline-offset: 4px;
 }
 
-.scrapbook-photo-frame-area.is-drag-over {
-  background: rgba(255, 240, 220, 0.35);
-  box-shadow: 0 0 0 3px #f68c48;
-}
-
-/* Empty frame hover cue */
-.scrapbook-photo-frame-area.is-empty:hover {
-  background: rgba(255, 245, 230, 0.2);
-  box-shadow: inset 0 0 0 2px rgba(246, 140, 72, 0.4);
+/* Empty frame read-only state */
+.scrapbook-photo-frame-area.is-empty {
+  cursor: default;
 }
 
 .photo-empty-prompt {
@@ -2954,15 +3109,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  transform: translateY(4px);
-}
-
-.scrapbook-photo-frame-area.is-empty:hover .empty-month-active-hint {
-  opacity: 1;
-  transform: translateY(0);
+  gap: 6px;
+  opacity: 0.92;
 }
 
 .prompt-sparkle {
@@ -3018,7 +3166,12 @@ html, body {
   transition: transform 0.4s ease;
 }
 
-.photo-display-container:hover .photo-display-img {
+.photo-display-img.is-video {
+  object-fit: contain;
+  background: #1f140d;
+}
+
+.photo-display-container:hover .photo-display-img:not(.is-video) {
   transform: scale(1.025);
 }
 
@@ -3185,11 +3338,6 @@ html, body {
   border-color: #bd7945;
 }
 
-.photo-action-btn.btn-remove:hover {
-  background: #ffebee;
-  border-color: #e57373;
-}
-
 /* 6. Easter Egg: Pusheen Cat & Cake Overlay */
 .scrapbook-cat-cake-overlay {
   position: absolute;
@@ -3269,6 +3417,136 @@ html, body {
 @keyframes sparkleTwinkle {
   0%, 100% { opacity: 0.2; transform: scale(0.8); }
   50% { opacity: 0.9; transform: scale(1.25) rotate(15deg); }
+}
+
+/* 7b. Corner Floating Balloons & Flying Props */
+.scrapbook-corner-props {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 29;
+}
+
+.sb-corner-balloon {
+  position: absolute;
+  bottom: -18%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 10px rgba(70, 40, 20, 0.18));
+}
+
+.sb-balloon-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sb-bal-1 {
+  left: 1.6%;
+  width: clamp(34px, 4.2vw, 56px);
+  animation: sbBalloonRiseLeft 16s ease-in-out infinite;
+}
+
+.sb-bal-2 {
+  left: 5.2%;
+  width: clamp(28px, 3.4vw, 44px);
+  animation: sbBalloonRiseLeft 20s ease-in-out 6s infinite;
+}
+
+.sb-bal-3 {
+  right: 1.8%;
+  width: clamp(32px, 4vw, 52px);
+  animation: sbBalloonRiseRight 18s ease-in-out 2s infinite;
+}
+
+.sb-bal-4 {
+  right: 5.4%;
+  width: clamp(28px, 3.3vw, 42px);
+  animation: sbBalloonRiseRight 22s ease-in-out 9s infinite;
+}
+
+@keyframes sbBalloonRiseLeft {
+  0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0; }
+  8% { opacity: 0.92; }
+  35% { transform: translateY(-42vh) translateX(10px) rotate(5deg); }
+  70% { transform: translateY(-82vh) translateX(-8px) rotate(-4deg); }
+  92% { opacity: 0.9; }
+  100% { transform: translateY(-120vh) translateX(6px) rotate(3deg); opacity: 0; }
+}
+
+@keyframes sbBalloonRiseRight {
+  0% { transform: translateY(0) translateX(0) rotate(4deg); opacity: 0; }
+  8% { opacity: 0.92; }
+  35% { transform: translateY(-40vh) translateX(-12px) rotate(-5deg); }
+  70% { transform: translateY(-80vh) translateX(8px) rotate(4deg); }
+  92% { opacity: 0.9; }
+  100% { transform: translateY(-120vh) translateX(-6px) rotate(-3deg); opacity: 0; }
+}
+
+.sb-corner-butterfly {
+  position: absolute;
+  width: clamp(26px, 3.2vw, 42px);
+  will-change: transform;
+  filter: drop-shadow(0 4px 8px rgba(40, 60, 100, 0.22));
+}
+
+.sb-corner-butterfly img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: sbButterflyFlap 0.42s ease-in-out infinite alternate;
+}
+
+.sb-bf-1 {
+  top: 15%;
+  left: 2.2%;
+  animation: sbButterflyGlideLeft 9s ease-in-out infinite;
+}
+
+.sb-bf-2 {
+  bottom: 18%;
+  right: 2.4%;
+  animation: sbButterflyGlideRight 11s ease-in-out 1.5s infinite;
+}
+
+.sb-bf-2 img {
+  filter: hue-rotate(115deg) saturate(1.1);
+}
+
+@keyframes sbButterflyFlap {
+  0% { transform: scaleX(1) scaleY(1); }
+  100% { transform: scaleX(0.62) scaleY(1.06); }
+}
+
+@keyframes sbButterflyGlideLeft {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  25% { transform: translate(18px, -16px) rotate(8deg); }
+  50% { transform: translate(8px, -30px) rotate(-6deg); }
+  75% { transform: translate(-10px, -12px) rotate(6deg); }
+}
+
+@keyframes sbButterflyGlideRight {
+  0%, 100% { transform: translate(0, 0) rotate(12deg); }
+  25% { transform: translate(-18px, -18px) rotate(-8deg); }
+  50% { transform: translate(-6px, -32px) rotate(10deg); }
+  75% { transform: translate(12px, -14px) rotate(-6deg); }
+}
+
+.sb-corner-prop {
+  position: absolute;
+  font-size: clamp(14px, 1.5vw, 20px);
+  filter: drop-shadow(0 2px 4px rgba(80, 45, 20, 0.16));
+  animation: sbPropFloat 4.5s ease-in-out infinite;
+}
+
+.sb-prop-1 { bottom: 12%; left: 3%; color: #f48fb1; animation-delay: 0s; }
+.sb-prop-2 { top: 24%; left: 4.5%; color: #ffe082; animation-delay: 1.1s; }
+.sb-prop-3 { top: 10%; right: 3.5%; color: #ffd54f; animation-delay: 0.6s; }
+.sb-prop-4 { bottom: 26%; right: 4%; color: #ffab91; animation-delay: 1.8s; }
+
+@keyframes sbPropFloat {
+  0%, 100% { transform: translateY(0) scale(0.95) rotate(-5deg); opacity: 0.72; }
+  50% { transform: translateY(-10px) scale(1.12) rotate(8deg); opacity: 1; }
 }
 
 /* 8. Toast Feedback */
@@ -4323,14 +4601,7 @@ html, body {
   background: #f7f3ea;
   border-radius: 4px;
   overflow: hidden;
-  border: 2px dashed rgba(80, 115, 175, 0.3);
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.ml-polaroid-photo-area:hover {
-  border-color: #3b609c;
-  background: #fdfaf2;
+  border: 1.5px solid rgba(80, 115, 175, 0.25);
 }
 
 /* Placeholder State */

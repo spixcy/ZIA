@@ -1,18 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react'
-import confetti from 'canvas-confetti'
 import { ScrapbookMonthTile } from './ScrapbookMonthTile'
 import { ScrapbookPhotoFrame } from './ScrapbookPhotoFrame'
 import {
   ALBUM_YEARS,
   DEFAULT_ALBUM_YEAR,
-  getAllAlbumPhotos,
-  addMonthPhotos,
-  deleteMonthPhoto
-} from '../utils/photoStorage'
+  MEMORIES_BY_YEAR
+} from '../data/memoriesLibrary'
 import {
   playStickerClick,
   playPageRustle,
-  playSuccessChime,
   playCatMew
 } from '../utils/sound'
 
@@ -56,7 +52,7 @@ export function MemoriesSection({ onBack }) {
   // Default to 2025 album and January selected so the scrapbook opens directly with a memory view
   const [activeYear, setActiveYear] = useState(DEFAULT_ALBUM_YEAR)
   const [selectedMonth, setSelectedMonth] = useState(MONTHS[0])
-  const [albums, setAlbums] = useState({ 2025: {}, 2026: {} })
+  const albums = MEMORIES_BY_YEAR
   const [activePhotoIndex, setActivePhotoIndex] = useState(0)
   const [pageTurn, setPageTurn] = useState(null) // 'next' | 'prev' | null
   const [pageSettling, setPageSettling] = useState(false)
@@ -66,13 +62,6 @@ export function MemoriesSection({ onBack }) {
   const toastTimeoutRef = useRef(null)
   const catTimeoutRef = useRef(null)
   const turnTimersRef = useRef([])
-
-  // Load photos for all album years from IndexedDB on mount
-  useEffect(() => {
-    getAllAlbumPhotos().then((saved) => {
-      if (saved) setAlbums(saved)
-    })
-  }, [])
 
   // Clean up timers on unmount
   useEffect(() => {
@@ -153,65 +142,6 @@ export function MemoriesSection({ onBack }) {
   const handleChangePhotoIndex = (nextIndex) => {
     playStickerClick()
     setActivePhotoIndex(nextIndex)
-  }
-
-  // Handle saving one or more new photos for a month in the active year
-  const handleUploadPhotos = async (monthId, items) => {
-    const yearAtUpload = activeYear
-    const previousCount = albums[yearAtUpload]?.[monthId]?.length || 0
-    const updatedList = await addMonthPhotos(monthId, items, yearAtUpload)
-    if (updatedList) {
-      setAlbums((prev) => ({
-        ...prev,
-        [yearAtUpload]: {
-          ...(prev[yearAtUpload] || {}),
-          [monthId]: updatedList
-        }
-      }))
-      // Jump to the first newly added photo
-      setActivePhotoIndex(previousCount)
-      playSuccessChime()
-
-      // Cute celebratory confetti
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { x: 0.35, y: 0.5 },
-        colors: ['#ffcad4', '#ff85a1', '#b5e2fa', '#ffd166', '#fff1e6']
-      })
-
-      const addedCount = updatedList.length - previousCount
-      showToast(
-        addedCount > 1
-          ? `Added ${addedCount} memories for ${selectedMonth?.name || 'this month'} ${yearAtUpload}! ♡`
-          : `Added memory for ${selectedMonth?.name || 'this month'} ${yearAtUpload}! ♡`
-      )
-    }
-  }
-
-  // Handle deleting a specific photo from a month in the active year
-  const handleDeletePhoto = async (monthId, photoId) => {
-    const yearAtDelete = activeYear
-    const updatedList = await deleteMonthPhoto(monthId, photoId, yearAtDelete)
-    setAlbums((prev) => {
-      const yearMap = { ...(prev[yearAtDelete] || {}) }
-      if (updatedList.length > 0) {
-        yearMap[monthId] = updatedList
-      } else {
-        delete yearMap[monthId]
-      }
-      return {
-        ...prev,
-        [yearAtDelete]: yearMap
-      }
-    })
-    setActivePhotoIndex((prevIdx) =>
-      updatedList.length > 0 ? Math.min(prevIdx, updatedList.length - 1) : 0
-    )
-    if (updatedList.length === 0) {
-      setIsZoomOpen(false)
-    }
-    showToast(`Photograph removed.`)
   }
 
   // Show friendly temporary notification
@@ -337,8 +267,6 @@ export function MemoriesSection({ onBack }) {
             photos={currentPhotos}
             activeIndex={safePhotoIndex}
             onChangeIndex={handleChangePhotoIndex}
-            onUploadPhotos={handleUploadPhotos}
-            onDeletePhoto={handleDeletePhoto}
             onEmptyClick={handleEmptyClick}
             onOpenZoom={() => setIsZoomOpen(true)}
             isTurning={Boolean(pageTurn) || pageSettling}
@@ -470,6 +398,59 @@ export function MemoriesSection({ onBack }) {
             <span className="scrapbook-sparkle sp-4">✧</span>
           </div>
 
+          {/* Corner Floating Balloons & Flying Props */}
+          <div className="scrapbook-corner-props" aria-hidden="true">
+            {/* Left-corner rising pastel balloons */}
+            <div className="sb-corner-balloon sb-bal-1">
+              <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+                <path d="M30 62 Q25 82 32 95 Q36 102 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+                <ellipse cx="30" cy="31" rx="22" ry="27" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="2" />
+                <path d="M27 58 L33 58 L30 63 Z" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+                <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+              </svg>
+            </div>
+            <div className="sb-corner-balloon sb-bal-2">
+              <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+                <path d="M30 62 Q35 80 28 94 Q24 101 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+                <ellipse cx="30" cy="31" rx="22" ry="27" fill="#a8dec9" stroke="#8a5a44" strokeWidth="2" />
+                <path d="M27 58 L33 58 L30 63 Z" fill="#a8dec9" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+                <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+              </svg>
+            </div>
+
+            {/* Right-corner rising pastel balloons */}
+            <div className="sb-corner-balloon sb-bal-3">
+              <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+                <path d="M30 62 Q24 80 31 94 Q36 101 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+                <ellipse cx="30" cy="31" rx="22" ry="27" fill="#ffe19c" stroke="#8a5a44" strokeWidth="2" />
+                <path d="M27 58 L33 58 L30 63 Z" fill="#ffe19c" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+                <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.6)" />
+              </svg>
+            </div>
+            <div className="sb-corner-balloon sb-bal-4">
+              <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+                <path d="M30 62 Q34 82 28 96 Q25 102 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+                <ellipse cx="30" cy="31" rx="22" ry="27" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="2" />
+                <path d="M27 58 L33 58 L30 63 Z" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+                <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+              </svg>
+            </div>
+
+            {/* Corner flying butterflies */}
+            <div className="sb-corner-butterfly sb-bf-1">
+              <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+            </div>
+            <div className="sb-corner-butterfly sb-bf-2">
+              <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+            </div>
+
+            {/* Corner floating stars & hearts */}
+            <span className="sb-corner-prop sb-prop-1">♡</span>
+            <span className="sb-corner-prop sb-prop-2">✿</span>
+            <span className="sb-corner-prop sb-prop-3">★</span>
+            <span className="sb-corner-prop sb-prop-4">♡</span>
+          </div>
+
           {/* Friendly temporary toast notification */}
           {toastMessage && (
             <div className="scrapbook-toast" role="status">
@@ -492,11 +473,22 @@ export function MemoriesSection({ onBack }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="lightbox-image-wrap">
-              <img
-                src={zoomedPhoto.dataUrl}
-                alt={selectedMonth?.name || 'Memory photo'}
-                className="lightbox-full-img"
-              />
+              {zoomedPhoto.type === 'video' ? (
+                <video
+                  key={zoomedPhoto.id}
+                  src={zoomedPhoto.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="lightbox-full-img"
+                />
+              ) : (
+                <img
+                  src={zoomedPhoto.src}
+                  alt={selectedMonth?.name || 'Memory photo'}
+                  className="lightbox-full-img"
+                />
+              )}
               {currentPhotos.length > 1 && (
                 <>
                   <button

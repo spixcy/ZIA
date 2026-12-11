@@ -21,6 +21,71 @@ export function MeadowHome({ onLockScreen }) {
         <span className="meadow-glint glint-3">✦</span>
       </div>
 
+      {/* Dreamy Meadow Sunbeams, Floating Balloons, Butterflies & Petals */}
+      <div className="meadow-magic-layer" aria-hidden="true">
+        {/* Soft diagonal sunbeams */}
+        <div className="meadow-sunbeam beam-1" />
+        <div className="meadow-sunbeam beam-2" />
+
+        {/* Rising pastel balloons on the right meadow sky */}
+        <div className="md-balloon md-bal-1">
+          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+            <path d="M30 62 Q25 82 32 95 Q36 102 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="2" />
+            <path d="M27 58 L33 58 L30 63 Z" fill="#f7a8b8" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+          </svg>
+        </div>
+        <div className="md-balloon md-bal-2">
+          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+            <path d="M30 62 Q35 80 28 94 Q24 101 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#a8dec9" stroke="#8a5a44" strokeWidth="2" />
+            <path d="M27 58 L33 58 L30 63 Z" fill="#a8dec9" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+          </svg>
+        </div>
+        <div className="md-balloon md-bal-3">
+          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+            <path d="M30 62 Q24 80 31 94 Q36 101 29 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#ffe19c" stroke="#8a5a44" strokeWidth="2" />
+            <path d="M27 58 L33 58 L30 63 Z" fill="#ffe19c" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.6)" />
+          </svg>
+        </div>
+        <div className="md-balloon md-bal-4">
+          <svg viewBox="0 0 60 110" className="sb-balloon-svg">
+            <path d="M30 62 Q34 82 28 96 Q25 102 31 109" fill="none" stroke="#c89a7b" strokeWidth="1.8" strokeLinecap="round" />
+            <ellipse cx="30" cy="31" rx="22" ry="27" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="2" />
+            <path d="M27 58 L33 58 L30 63 Z" fill="#b4d9fa" stroke="#8a5a44" strokeWidth="1.6" strokeLinejoin="round" />
+            <ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.55)" />
+          </svg>
+        </div>
+
+        {/* Fluttering butterflies over the meadow */}
+        <div className="md-butterfly md-bf-1">
+          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        </div>
+        <div className="md-butterfly md-bf-2">
+          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        </div>
+        <div className="md-butterfly md-bf-3">
+          <img src="/assets/blue_butterfly.png" alt="" draggable="false" />
+        </div>
+
+        {/* Drifting daisy petals & golden pollen motes */}
+        <span className="md-petal md-pt-1" />
+        <span className="md-petal md-pt-2" />
+        <span className="md-petal md-pt-3" />
+        <span className="md-petal md-pt-4" />
+        <span className="md-petal md-pt-5" />
+        <span className="md-mote md-mt-1" />
+        <span className="md-mote md-mt-2" />
+        <span className="md-mote md-mt-3" />
+        <span className="md-mote md-mt-4" />
+        <span className="md-mote md-mt-5" />
+        <span className="md-mote md-mt-6" />
+      </div>
+
       {/* Main Left-Aligned Navigation Cards Column */}
       <nav className="meadow-cards-column" aria-label="Meadow Navigation">
         {/* CARD 1: MEMORIES */}

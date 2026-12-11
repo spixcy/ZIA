@@ -1,12 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import confetti from 'canvas-confetti'
 import {
   LETTER_HEADING,
   LETTER_BODY,
   LETTER_SIGN_OFF,
-  PHOTO_SECTION_TITLE,
   PHOTO_CAPTION,
-  PHOTO_DATE,
   BANNER_TEXT
 } from '../data/letterContent'
 import { playSuccessChime, playCatMew, playStickerClick } from '../utils/sound'
@@ -24,19 +22,10 @@ import { playSuccessChime, playCatMew, playStickerClick } from '../utils/sound'
  *  5. Central tilted cream stationery letter (read-only, non-editable).
  *  6. Interactive stickers: Bouquet, Roll Cake, Blue Stars, Forget-me-nots,
  *     and the two cute cats (Blue Hood & Strawberry) with meow sound on click!
- *  7. Full vertical scrolling leading to a large Polaroid photograph section.
- *  8. Click-to-upload or drop photo into the scrapbook frame (persists in session).
- *  9. Fixed "Back to Meadow" button for seamless navigation.
+ *  7. Full vertical scrolling leading to a hardcoded Polaroid photograph section.
+ *  8. Fixed "Back to Meadow" button for seamless navigation.
  */
 export function MailboxLetter({ onBack }) {
-  const [photoUrl, setPhotoUrl] = useState(() => {
-    try {
-      return sessionStorage.getItem('zia_birthday_photo') || null
-    } catch {
-      return null
-    }
-  })
-  const fileInputRef = useRef(null)
   const [catMeowing, setCatMeowing] = useState(null)
 
   // 1. Grand birthday confetti burst on entry (runs once)
@@ -112,32 +101,6 @@ export function MailboxLetter({ onBack }) {
       playCatMew()
     } catch {}
     setTimeout(() => setCatMeowing(null), 1200)
-  }
-
-  // Handle photo upload
-  const handlePhotoUpload = (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      const dataUrl = reader.result
-      setPhotoUrl(dataUrl)
-      try {
-        sessionStorage.setItem('zia_birthday_photo', dataUrl)
-      } catch {}
-      try {
-        playStickerClick()
-      } catch {}
-    }
-    reader.readAsDataURL(file)
-  }
-
-  const handleRemovePhoto = (e) => {
-    e.stopPropagation()
-    setPhotoUrl(null)
-    try {
-      sessionStorage.removeItem('zia_birthday_photo')
-    } catch {}
   }
 
   return (
@@ -425,64 +388,21 @@ export function MailboxLetter({ onBack }) {
               <span className="ml-washi-tape washi-bl" aria-hidden="true" />
               <span className="ml-washi-tape washi-br" aria-hidden="true" />
 
-              {/* Hidden file input for uploading the actual photo */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                style={{ display: 'none' }}
-                onChange={handlePhotoUpload}
-              />
-
-              {/* The Photo Display Area */}
-              <div
-                className="ml-polaroid-photo-area"
-                onClick={() => fileInputRef.current?.click()}
-                title={photoUrl ? 'Click to change photo' : 'Click to choose our favourite photo ♡'}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click()
-                }}
-              >
-                {photoUrl ? (
-                  <div className="ml-uploaded-photo-wrap">
-                    <img
-                      src={photoUrl}
-                      alt="Us together"
-                      className="ml-uploaded-photo"
-                    />
-                    <button
-                      type="button"
-                      className="ml-photo-change-btn"
-                      onClick={handleRemovePhoto}
-                      title="Reset photo"
-                    >
-                      ✕ Reset photo
-                    </button>
-                  </div>
-                ) : (
-                  <div className="ml-photo-placeholder">
-                    <div className="ml-photo-camera-icon" aria-hidden="true">
-                      <img src="/assets/camera_trans.png" alt="" draggable="false" />
-                    </div>
-                    <h3 className="ml-placeholder-title">{PHOTO_SECTION_TITLE}</h3>
-                    <p className="ml-placeholder-prompt">
-                      Click here to add our photograph together ♡
-                    </p>
-                    <span className="ml-placeholder-hint">
-                      (tap to select any picture from your device)
-                    </span>
-                  </div>
-                )}
+              {/* The Photo Display Area (Hardcoded Favourite Memory) */}
+              <div className="ml-polaroid-photo-area">
+                <div className="ml-uploaded-photo-wrap">
+                  <img
+                    src="/assets/our-favourite-memory.jpg"
+                    alt="Our Favourite Memory"
+                    className="ml-uploaded-photo"
+                    draggable="false"
+                  />
+                </div>
               </div>
 
-              {/* Handwritten Photo Caption & Date */}
+              {/* Handwritten Photo Caption */}
               <footer className="ml-polaroid-caption-area">
                 <p className="ml-polaroid-caption">{PHOTO_CAPTION}</p>
-                <div className="ml-polaroid-meta">
-                  <span className="ml-polaroid-date">✦ {PHOTO_DATE} ✦</span>
-                </div>
               </footer>
             </div>
           </section>
@@ -497,7 +417,7 @@ export function MailboxLetter({ onBack }) {
               <p className="ml-footer-note">
                 Here's to a lifetime of laughter, adventures, and endless love with you.
               </p>
-              <p className="ml-footer-sub">Happy Birthday, my favourite person ♡</p>
+              <p className="ml-footer-sub">Happy Birthday, dear Archita ♡</p>
               <button
                 type="button"
                 className="ml-footer-back-btn"
