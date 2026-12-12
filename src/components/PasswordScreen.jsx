@@ -264,7 +264,6 @@ export function PasswordScreen({
         {showHint && (
           <div className="hint-card corner-hint-card" role="status">
             <p>🎂 Think about a special day...</p>
-            <p className="hint-sub">Format: <code>DDMMYYYY</code></p>
           </div>
         )}
         <button

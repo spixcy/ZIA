@@ -6,7 +6,7 @@
 export const SITE_CONFIG = {
   // Birthday date password (13th December 2006)
   passwords: [
-    "13122006",     // DDMMYYYY
+    "13122005",     // DDMMYYYY
     "13-12-2006",
     "13/12/2006",
     "1312",         // DDMM
@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   ],
 
   // Default displayed placeholder / hint
-  defaultDisplayPassword: "13122006",
+  defaultDisplayPassword: "13122005",
   defaultHint: "Hint: Her birthday date (DDMMYYYY - 13/12/2006) 🎂",
   
   // Girlfriend's name

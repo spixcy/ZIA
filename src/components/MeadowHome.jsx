@@ -29,6 +29,25 @@ const PUPPY_QUOTES = {
   ]
 }
 
+function PuppyTalkIcon() {
+  return (
+    <span className="meadow-puppy-talk-icon" aria-hidden="true">
+      <svg viewBox="0 0 36 32" className="meadow-puppy-talk-svg">
+        <path
+          d="M7 3 H29 A4 4 0 0 1 33 7 V20 A4 4 0 0 1 29 24 H13 L5 30 V24 H7 A4 4 0 0 1 3 20 V7 A4 4 0 0 1 7 3 Z"
+          fill="#ffffff"
+          stroke="#1f1f1f"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <circle cx="11.5" cy="13.5" r="2.2" fill="#1f1f1f" />
+        <circle cx="18" cy="13.5" r="2.2" fill="#1f1f1f" />
+        <circle cx="24.5" cy="13.5" r="2.2" fill="#1f1f1f" />
+      </svg>
+    </span>
+  )
+}
+
 export function MeadowHome({ onLockScreen }) {
   const [activeSection, setActiveSection] = useState(null)
   const [puppyBubble, setPuppyBubble] = useState(null)
@@ -225,6 +244,7 @@ export function MeadowHome({ onLockScreen }) {
         aria-label="Say hi to brown puppy"
         title="Click me! 🐾"
       >
+        {puppyBubble?.id !== 'brown' && <PuppyTalkIcon />}
         {puppyBubble?.id === 'brown' && (
           <span className="meadow-puppy-bubble" role="status">{puppyBubble.text}</span>
         )}
@@ -236,6 +256,7 @@ export function MeadowHome({ onLockScreen }) {
         aria-label="Say hi to watermelon puppy"
         title="Click me! 🍉"
       >
+        {puppyBubble?.id !== 'blue' && <PuppyTalkIcon />}
         {puppyBubble?.id === 'blue' && (
           <span className="meadow-puppy-bubble" role="status">{puppyBubble.text}</span>
         )}
